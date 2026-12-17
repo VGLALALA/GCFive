@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="254.0854127444503mm" height="120mm" viewBox="0 0 254.0854127444503 120">
+<rect x="0" y="0" width="254.0854127444503" height="120" fill="white"/>
+<polygon points="10.00,22.89 10.00,90.00 244.09,90.00 244.09,13.36 180.20,39.96 167.73,10.00 86.45,10.00 86.21,24.23" fill="none" stroke="black" stroke-width="0.3"/>
+<circle cx="38.12" cy="28.49" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M36.12,28.49 h4 M38.12,26.49 v4" stroke="red" stroke-width="0.15"/><text x="40.62" y="26.49" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="37.96" cy="37.88" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M35.96,37.88 h4 M37.96,35.88 v4" stroke="red" stroke-width="0.15"/><text x="40.46" y="35.88" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="24.32" cy="55.35" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M22.32,55.35 h4 M24.32,53.35 v4" stroke="red" stroke-width="0.15"/><text x="26.82" y="53.35" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="24.00" cy="73.35" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M22,73.35 h4 M24.00,71.35 v4" stroke="red" stroke-width="0.15"/><text x="26.5" y="71.35" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="226.47" cy="26.22" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M224.47,26.22 h4 M226.47,24.22 v4" stroke="red" stroke-width="0.15"/><text x="228.97" y="24.22" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="230.09" cy="34.89" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M228.09,34.89 h4 M230.09,32.89 v4" stroke="red" stroke-width="0.15"/><text x="232.59" y="32.89" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="222.64" cy="57.17" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M220.64,57.17 h4 M222.64,55.17 v4" stroke="red" stroke-width="0.15"/><text x="225.14" y="55.17" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="229.56" cy="73.78" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M227.56,73.78 h4 M229.56,71.78 v4" stroke="red" stroke-width="0.15"/><text x="232.06" y="71.78" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="17.17" cy="82.83" r="1.65" fill="none" stroke="red" stroke-width="0.25"/><path d="M15.170000000000002,82.83 h4 M17.17,80.83 v4" stroke="red" stroke-width="0.15"/><text x="19.67" y="80.83" font-size="2.2" fill="red" font-family="sans-serif">M4 tap</text>
+<circle cx="20.00" cy="32.00" r="1.65" fill="none" stroke="red" stroke-width="0.25"/><path d="M18,32.00 h4 M20.00,30 v4" stroke="red" stroke-width="0.15"/><text x="22.5" y="30" font-size="2.2" fill="red" font-family="sans-serif">M4 tap</text>
+<circle cx="76.89" cy="31.59" r="1.65" fill="none" stroke="red" stroke-width="0.25"/><path d="M74.89,31.59 h4 M76.89,29.59 v4" stroke="red" stroke-width="0.15"/><text x="79.39" y="29.59" font-size="2.2" fill="red" font-family="sans-serif">M4 tap</text>
+<text x="10" y="114" font-size="4" font-family="sans-serif">bench plate, 6 mm Al, 1:1 (print at 100%). Outline 234.1 x 80.0 mm. Red = holes (see README).</text>
+</svg>

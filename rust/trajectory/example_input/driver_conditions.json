@@ -1,0 +1,9 @@
+{
+  "shots": [
+    {"label": "Driver, calm, 77 F sea level", "units": "imperial", "ball_speed": 171, "vla": 10.4, "hla": 0, "total_spin": 2545, "spin_axis": 0, "temperature": 77, "humidity_pct": 50},
+    {"label": "Driver, 15 mph headwind", "units": "imperial", "ball_speed": 171, "vla": 10.4, "hla": 0, "total_spin": 2545, "spin_axis": 0, "temperature": 77, "humidity_pct": 50, "wind_speed": 15, "wind_from_deg": 0},
+    {"label": "Driver, 15 mph tailwind", "units": "imperial", "ball_speed": 171, "vla": 10.4, "hla": 0, "total_spin": 2545, "spin_axis": 0, "temperature": 77, "humidity_pct": 50, "wind_speed": 15, "wind_from_deg": 180},
+    {"label": "Driver, 5280 ft altitude", "units": "imperial", "ball_speed": 171, "vla": 10.4, "hla": 0, "total_spin": 2545, "spin_axis": 0, "temperature": 77, "humidity_pct": 50, "altitude": 5280},
+    {"label": "Driver, fade (HLA -2, axis +8), firm fairway", "units": "imperial", "ball_speed": 171, "vla": 10.4, "hla": -2, "total_spin": 2545, "spin_axis": 8, "temperature": 77, "humidity_pct": 50, "firmness": 0.8}
+  ]
+}

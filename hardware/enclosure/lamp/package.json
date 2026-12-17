@@ -1,0 +1,19 @@
+{
+  "name": "golf-lm-enclosure-lamp",
+  "version": "1.0.0",
+  "description": "Parametric 3D-printable balanced-arm desk-lamp housing for the two-camera golf launch monitor",
+  "main": "lamp.mjs",
+  "scripts": {
+    "build": "node lamp.mjs",
+    "quick": "node lamp.mjs --quick"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "manifold-3d": "^4.0.0",
+    "pngjs": "^7.0.0"
+  },
+  "private": true
+}

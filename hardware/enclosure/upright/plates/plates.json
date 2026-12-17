@@ -1,0 +1,123 @@
+{
+ "bench": {
+  "bbox": [
+   234.1,
+   80
+  ],
+  "outline": [
+   [
+    [
+     0,
+     67.1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     234.1,
+     0
+    ],
+    [
+     234.1,
+     76.6
+    ],
+    [
+     170.2,
+     50
+    ],
+    [
+     157.7,
+     80
+    ],
+    [
+     76.5,
+     80
+    ],
+    [
+     76.2,
+     65.8
+    ]
+   ]
+  ],
+  "holes": [
+   {
+    "x": 28.1,
+    "y": 61.5,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 5.1
+   },
+   {
+    "x": 28,
+    "y": 52.1,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 14.5
+   },
+   {
+    "x": 14.3,
+    "y": 34.7,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 14.3
+   },
+   {
+    "x": 14,
+    "y": 16.7,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 14
+   },
+   {
+    "x": 216.5,
+    "y": 63.8,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 5.1
+   },
+   {
+    "x": 220.1,
+    "y": 55.1,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 14
+   },
+   {
+    "x": 212.6,
+    "y": 32.8,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 21.4
+   },
+   {
+    "x": 219.6,
+    "y": 16.2,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 14.5
+   },
+   {
+    "x": 7.2,
+    "y": 7.2,
+    "d": 3.3,
+    "what": "M4 tapped (shell anchor)",
+    "edgeDist": 7.2
+   },
+   {
+    "x": 10,
+    "y": 58,
+    "d": 3.3,
+    "what": "M4 tapped (shell anchor)",
+    "edgeDist": 8.9
+   },
+   {
+    "x": 66.9,
+    "y": 58.4,
+    "d": 3.3,
+    "what": "M4 tapped (shell anchor)",
+    "edgeDist": 7.5
+   }
+  ]
+ }
+}

@@ -1,0 +1,660 @@
+{
+  "units": "mm, deg",
+  "optics": [
+    {
+      "camera": "C1",
+      "lensFront": [
+        225,
+        78,
+        390
+      ],
+      "distToBallCentre": 453.8,
+      "axisToBallAngle": 4.65,
+      "axisElevation": -6.35,
+      "axisAzimuthFromMinusZ": 25.38,
+      "roll": 12,
+      "fovDeg_ROI": [
+        28.7,
+        14.6
+      ],
+      "mmPerPxAtBall": 0.363
+    },
+    {
+      "camera": "C2",
+      "lensFront": [
+        225,
+        338,
+        194
+      ],
+      "distToBallCentre": 434.2,
+      "axisToBallAngle": 4.31,
+      "axisElevation": -48.97,
+      "axisAzimuthFromMinusZ": 43.64,
+      "roll": 0,
+      "fovDeg_ROI": [
+        28.7,
+        14.6
+      ],
+      "mmPerPxAtBall": 0.347
+    }
+  ],
+  "stereo": {
+    "convergenceAngleBetweenAxes": 45.33,
+    "angleBetweenLinesToBall": 42.95,
+    "baselineLensFronts": 325.6
+  },
+  "lineOfSight": [
+    {
+      "camera": "C1",
+      "target": "ball (centre + 16 surface points)",
+      "rays": 85,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 8.2
+    },
+    {
+      "camera": "C1",
+      "target": "VIEW_BOX X[-100,200] Y[0,120] Z[-40,40] (7x4x3 grid)",
+      "rays": 420,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 26.5
+    },
+    {
+      "camera": "C1",
+      "target": "FOV ROI 640x320 edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 16.7
+    },
+    {
+      "camera": "C1",
+      "target": "FOV full 640x480 edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 18.4
+    },
+    {
+      "camera": "C2",
+      "target": "ball (centre + 16 surface points)",
+      "rays": 85,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 8
+    },
+    {
+      "camera": "C2",
+      "target": "VIEW_BOX X[-100,200] Y[0,120] Z[-40,40] (7x4x3 grid)",
+      "rays": 420,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 28.3
+    },
+    {
+      "camera": "C2",
+      "target": "FOV ROI 640x320 edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 16.7
+    },
+    {
+      "camera": "C2",
+      "target": "FOV full 640x480 edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 18.4
+    }
+  ],
+  "clashes": [],
+  "clearances": [
+    {
+      "what": "C1 baffle tube <-> lens body",
+      "minGap": 1.23
+    },
+    {
+      "what": "C1 baffle tube <-> LED ring front",
+      "minGap": 0.5
+    },
+    {
+      "what": "C1 window <-> electrolytic caps",
+      "minGap": 9.28
+    },
+    {
+      "what": "C1 window <-> lens front",
+      "minGap": 5.69
+    },
+    {
+      "what": "C1 thumbscrew sweep <-> LED ring board (back face)",
+      "minGap": 0.5
+    },
+    {
+      "what": "C1 ring carrier <-> thumbscrew sweep",
+      "minGap": 1.5
+    },
+    {
+      "what": "C1 camera bracket <-> thumbscrew sweep",
+      "minGap": 10.05
+    },
+    {
+      "what": "C2 baffle tube <-> lens body",
+      "minGap": 1.23
+    },
+    {
+      "what": "C2 baffle tube <-> LED ring front",
+      "minGap": 0.5
+    },
+    {
+      "what": "C2 window <-> electrolytic caps",
+      "minGap": 9.28
+    },
+    {
+      "what": "C2 window <-> lens front",
+      "minGap": 5.69
+    },
+    {
+      "what": "C2 thumbscrew sweep <-> LED ring board (back face)",
+      "minGap": 0.5
+    },
+    {
+      "what": "C2 ring carrier <-> thumbscrew sweep",
+      "minGap": 1.52
+    },
+    {
+      "what": "C2 camera bracket <-> thumbscrew sweep",
+      "minGap": 10.05
+    }
+  ],
+  "stability": {
+    "estMass_g": 2416,
+    "centreOfMass": [
+      258,
+      189,
+      333
+    ],
+    "comInsideFeetTriangle": true,
+    "minDistComToTriangleEdge": 29.2,
+    "tipAngleDeg": 8.8,
+    "note": "PETG at 85% effective density, lens 110 g assumed"
+  },
+  "closestToBall": [
+    {
+      "part": "base_arm",
+      "gapToBallSurface": 301
+    },
+    {
+      "part": "neck",
+      "gapToBallSurface": 395
+    },
+    {
+      "part": "bezel_c2",
+      "gapToBallSurface": 395
+    },
+    {
+      "part": "window_c2",
+      "gapToBallSurface": 399
+    },
+    {
+      "part": "head",
+      "gapToBallSurface": 400
+    },
+    {
+      "part": "baffle_c2",
+      "gapToBallSurface": 402
+    },
+    {
+      "part": "base_front",
+      "gapToBallSurface": 403
+    },
+    {
+      "part": "hatch_c2",
+      "gapToBallSurface": 412
+    },
+    {
+      "part": "bezel_c1",
+      "gapToBallSurface": 417
+    },
+    {
+      "part": "window_c1",
+      "gapToBallSurface": 420
+    },
+    {
+      "part": "baffle_c1",
+      "gapToBallSurface": 423
+    },
+    {
+      "part": "ring_carrier_c2",
+      "gapToBallSurface": 425
+    },
+    {
+      "part": "hatch_c1",
+      "gapToBallSurface": 431
+    },
+    {
+      "part": "ring_carrier_c1",
+      "gapToBallSurface": 444
+    },
+    {
+      "part": "cam_bracket_c2",
+      "gapToBallSurface": 463
+    },
+    {
+      "part": "base_rear",
+      "gapToBallSurface": 479
+    },
+    {
+      "part": "cam_bracket_c1",
+      "gapToBallSurface": 481
+    }
+  ],
+  "anchors": [
+    {
+      "plate": "spine",
+      "p": [
+        23,
+        -48
+      ],
+      "world": [
+        288.3,
+        108.5,
+        392.3
+      ],
+      "skinDepth": 7.8
+    },
+    {
+      "plate": "spine",
+      "p": [
+        110,
+        -70
+      ],
+      "world": [
+        298.8,
+        189.6,
+        355.4
+      ],
+      "skinDepth": 5.9
+    },
+    {
+      "plate": "spine",
+      "p": [
+        190,
+        -30
+      ],
+      "world": [
+        279.7,
+        232.4,
+        279.1
+      ],
+      "skinDepth": 5.9
+    },
+    {
+      "plate": "spine",
+      "p": [
+        277.9,
+        -50.8
+      ],
+      "world": [
+        289.7,
+        313.6,
+        240.8
+      ],
+      "skinDepth": 5.9
+    }
+  ],
+  "leakTest": {
+    "rays": 3000,
+    "escaped": 17,
+    "note": "escapes expected only via vents, cable exits and screw holes"
+  },
+  "parts": [
+    {
+      "name": "base_arm",
+      "bodies": 1,
+      "printSize": [
+        120.6,
+        121,
+        28
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0,
+        1,
+        0
+      ],
+      "overhang45_cm2": 100.4,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1116,
+      "volume_cm3": 110.1,
+      "genus": 3
+    },
+    {
+      "name": "base_front",
+      "bodies": 1,
+      "printSize": [
+        186.7,
+        188.6,
+        148
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0,
+        1,
+        0
+      ],
+      "overhang45_cm2": 151.5,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 4262,
+      "volume_cm3": 221,
+      "genus": 23
+    },
+    {
+      "name": "base_rear",
+      "bodies": 1,
+      "printSize": [
+        184.5,
+        185.3,
+        148
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0,
+        1,
+        0
+      ],
+      "overhang45_cm2": 132.5,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 2664,
+      "volume_cm3": 238.5,
+      "genus": 24
+    },
+    {
+      "name": "neck",
+      "bodies": 1,
+      "printSize": [
+        152.4,
+        154.3,
+        161.6
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0,
+        1,
+        0
+      ],
+      "overhang45_cm2": 14.5,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1296,
+      "volume_cm3": 129.3,
+      "genus": 11
+    },
+    {
+      "name": "head",
+      "bodies": 1,
+      "printSize": [
+        176.5,
+        169.8,
+        170.9
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0,
+        0.799,
+        -0.602
+      ],
+      "overhang45_cm2": 195.8,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 2072,
+      "volume_cm3": 243.9,
+      "genus": 11
+    },
+    {
+      "name": "bezel_c1",
+      "bodies": 1,
+      "printSize": [
+        127.4,
+        128.1,
+        8.4
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0.42,
+        0.197,
+        0.886
+      ],
+      "overhang45_cm2": 0.9,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1390,
+      "volume_cm3": 61,
+      "genus": 5
+    },
+    {
+      "name": "bezel_c2",
+      "bodies": 1,
+      "printSize": [
+        127.4,
+        127.8,
+        8.4
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0.406,
+        0.809,
+        0.426
+      ],
+      "overhang45_cm2": 8.8,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1406,
+      "volume_cm3": 61.6,
+      "genus": 5
+    },
+    {
+      "name": "hatch_c1",
+      "bodies": 1,
+      "printSize": [
+        54.4,
+        74.3,
+        5.3
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0.904,
+        0,
+        -0.429
+      ],
+      "overhang45_cm2": 0,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 300,
+      "volume_cm3": 15.5,
+      "genus": 4
+    },
+    {
+      "name": "hatch_c2",
+      "bodies": 1,
+      "printSize": [
+        54,
+        74,
+        5.3
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0.724,
+        0,
+        -0.69
+      ],
+      "overhang45_cm2": 0,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 300,
+      "volume_cm3": 15.5,
+      "genus": 4
+    },
+    {
+      "name": "ring_carrier_c1",
+      "bodies": 1,
+      "printSize": [
+        77.8,
+        77.2,
+        103.9
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        -0.879,
+        0.287,
+        0.381
+      ],
+      "overhang45_cm2": 17,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1534,
+      "volume_cm3": 34.8,
+      "genus": 3
+    },
+    {
+      "name": "ring_carrier_c2",
+      "bodies": 1,
+      "printSize": [
+        78.2,
+        78.1,
+        104
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        -0.879,
+        0.287,
+        0.381
+      ],
+      "overhang45_cm2": 17.1,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1538,
+      "volume_cm3": 34.8,
+      "genus": 3
+    },
+    {
+      "name": "cam_bracket_c1",
+      "bodies": 1,
+      "printSize": [
+        32.2,
+        32.2,
+        39.6
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        -0.879,
+        0.287,
+        0.381
+      ],
+      "overhang45_cm2": 5.8,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1172,
+      "volume_cm3": 19.7,
+      "genus": 8
+    },
+    {
+      "name": "cam_bracket_c2",
+      "bodies": 1,
+      "printSize": [
+        32,
+        32,
+        40.6
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        -0.879,
+        0.287,
+        0.381
+      ],
+      "overhang45_cm2": 5.4,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1180,
+      "volume_cm3": 20.3,
+      "genus": 8
+    },
+    {
+      "name": "baffle_c1",
+      "bodies": 1,
+      "printSize": [
+        99.2,
+        99.2,
+        19.1
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0.42,
+        0.197,
+        0.886
+      ],
+      "overhang45_cm2": 0,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 608,
+      "volume_cm3": 6.2,
+      "genus": 2
+    },
+    {
+      "name": "baffle_c2",
+      "bodies": 1,
+      "printSize": [
+        99.2,
+        99.2,
+        19.1
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0.406,
+        0.809,
+        0.426
+      ],
+      "overhang45_cm2": 0,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 608,
+      "volume_cm3": 6.2,
+      "genus": 2
+    }
+  ],
+  "removedSlivers": [
+    {
+      "part": "neck",
+      "volume_mm3": 157
+    },
+    {
+      "part": "neck",
+      "volume_mm3": 1
+    }
+  ],
+  "flangeBoltsPerCut": {
+    "lower|upper (y=160)": 3,
+    "base_arm|base_front": 3,
+    "base_front|base_rear": 12,
+    "neck|head": 3
+  }
+}

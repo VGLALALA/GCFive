@@ -1,0 +1,16 @@
+{
+  "name": "golf-lm-enclosure-box",
+  "version": "1.0.0",
+  "description": "Parametric 3D-printable housing for the two-camera golf launch monitor - flat box version",
+  "main": "enclosure.mjs",
+  "scripts": {
+    "build": "node enclosure.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "manifold-3d": "^4.0.0",
+    "pngjs": "^7.0.0"
+  },
+  "private": true
+}

@@ -1,0 +1,11 @@
+row,carry_yd,roll_yd,total_yd,lateral_yd,lateral_total_yd,flight_time_s,apex_ft,landing_angle_deg,landing_speed_mph,total_min_yd,total_max_yd,flags,error
+1,283.5,16.2,299.7,0.0,0.0,6.86,97.4,37.4,63.5,291.9,313.7,,
+2,265.1,1.9,267.0,0.0,0.0,7.22,106.9,46.2,56.3,265.2,272.0,SpinRatioBelowRange,
+3,297.2,40.5,337.7,0.0,0.0,6.51,89.1,30.8,71.6,322.7,360.9,,
+4,283.9,17.1,301.0,-16.8,-20.2,6.86,97.5,37.1,64.0,292.6,315.0,,
+5,292.3,32.5,324.8,-3.4,-5.5,6.43,86.3,32.4,68.5,311.9,344.5,,
+6,215.7,3.5,219.3,0.0,0.0,6.52,91.5,43.0,55.2,216.5,225.1,SpinRatioAboveRange,
+7,171.1,-1.5,169.6,0.0,0.0,6.49,106.2,49.0,53.7,167.4,170.7,ReynoldsBelowRange;SpinRatioAboveRange,
+8,142.6,-2.9,139.7,7.4,8.0,5.89,97.3,48.5,54.0,136.1,141.2,ReynoldsBelowRange;SpinRatioAboveRange,
+9,63.0,3.9,66.9,0.0,0.0,3.33,35.6,40.1,42.5,64.9,70.4,ReynoldsBelowRange;SpinRatioAboveRange,
+10,,,,,,,,,,,,,"invalid input `launch.ball_speed`: 111.76 m/s is outside the supported range 0.5 to 105 m/s"
