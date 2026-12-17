@@ -1,0 +1,1259 @@
+{
+  "units": "mm, deg",
+  "optics": [
+    {
+      "camera": "C1",
+      "lensFront": [
+        248.7,
+        76,
+        346.1
+      ],
+      "distToBallCentre": 429.7,
+      "axisToBallAngle": 4.65,
+      "axisElevation": -6.49,
+      "axisAzimuthFromMinusZ": 31.08,
+      "roll": 20,
+      "fovDeg_ROI": [
+        28.7,
+        14.6
+      ],
+      "mmPerPxAtBall": 0.344
+    },
+    {
+      "camera": "C2",
+      "lensFront": [
+        290,
+        240,
+        295.8
+      ],
+      "distToBallCentre": 468.4,
+      "axisToBallAngle": 3.78,
+      "axisElevation": -28.47,
+      "axisAzimuthFromMinusZ": 40.2,
+      "roll": 5,
+      "fovDeg_ROI": [
+        28.7,
+        14.6
+      ],
+      "mmPerPxAtBall": 0.375
+    }
+  ],
+  "stereo": {
+    "convergenceAngleBetweenAxes": 23.61,
+    "angleBetweenLinesToBall": 22.12,
+    "baselineLensFronts": 176.5
+  },
+  "lineOfSight": [
+    {
+      "camera": "C1",
+      "target": "ball (centre + 16 surface points)",
+      "rays": 85,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 8.2
+    },
+    {
+      "camera": "C1",
+      "target": "VIEW_BOX X[-100,200] Y[0,120] Z[-40,40] (7x4x3 grid)",
+      "rays": 420,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 28.5
+    },
+    {
+      "camera": "C1",
+      "target": "FOV ROI 640x320 edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 16.7
+    },
+    {
+      "camera": "C1",
+      "target": "FOV full 640x480 edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 18.4
+    },
+    {
+      "camera": "C2",
+      "target": "ball (centre + 16 surface points)",
+      "rays": 85,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 7
+    },
+    {
+      "camera": "C2",
+      "target": "VIEW_BOX X[-100,200] Y[0,120] Z[-40,40] (7x4x3 grid)",
+      "rays": 420,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 26.4
+    },
+    {
+      "camera": "C2",
+      "target": "FOV ROI 640x320 edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 16.7
+    },
+    {
+      "camera": "C2",
+      "target": "FOV full 640x480 edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {},
+      "maxOffAxisDeg": 18.4
+    },
+    {
+      "camera": "C1",
+      "target": "LED optic tops -> ball (illumination)",
+      "rays": 30,
+      "blocked": 0,
+      "blockedBy": {}
+    },
+    {
+      "camera": "C2",
+      "target": "LED optic tops -> ball (illumination)",
+      "rays": 30,
+      "blocked": 0,
+      "blockedBy": {}
+    }
+  ],
+  "clashes": [],
+  "clearances": [
+    {
+      "what": "C1 baffle tube <-> lens body",
+      "minGap": 1.79
+    },
+    {
+      "what": "C1 baffle tube <-> LED ring front",
+      "minGap": 0.5
+    },
+    {
+      "what": "C1 window <-> electrolytic caps",
+      "minGap": 6.96
+    },
+    {
+      "what": "C1 window <-> lens front",
+      "minGap": 10.82
+    },
+    {
+      "what": "C1 window <-> 850 nm filter ring",
+      "minGap": 5.46
+    },
+    {
+      "what": "C1 window <-> LED optics",
+      "minGap": 10.65
+    },
+    {
+      "what": "C1 window <-> ring connector J1 + plug",
+      "minGap": 18.77
+    },
+    {
+      "what": "C1 printed shell <-> LED ring board",
+      "minGap": 3.19
+    },
+    {
+      "what": "C1 printed shell <-> LED optics + caps",
+      "minGap": 4.19
+    },
+    {
+      "what": "C1 printed shell <-> J1 + plug",
+      "minGap": 12.28
+    },
+    {
+      "what": "C1 printed shell <-> ring carrier",
+      "minGap": 2.27
+    },
+    {
+      "what": "C1 printed shell <-> camera + 45 mm plug zone",
+      "minGap": 2.47
+    },
+    {
+      "what": "C1 thumbscrew sweep <-> LED ring board (back face)",
+      "minGap": 0.5
+    },
+    {
+      "what": "C1 ring carrier <-> thumbscrew sweep",
+      "minGap": 1.5
+    },
+    {
+      "what": "C1 camera bracket <-> thumbscrew sweep",
+      "minGap": 10.05
+    },
+    {
+      "what": "C2 baffle tube <-> lens body",
+      "minGap": 1.79
+    },
+    {
+      "what": "C2 baffle tube <-> LED ring front",
+      "minGap": 0.5
+    },
+    {
+      "what": "C2 window <-> electrolytic caps",
+      "minGap": 17.75
+    },
+    {
+      "what": "C2 window <-> lens front",
+      "minGap": 9.31
+    },
+    {
+      "what": "C2 window <-> 850 nm filter ring",
+      "minGap": 3.61
+    },
+    {
+      "what": "C2 window <-> LED optics",
+      "minGap": 6.17
+    },
+    {
+      "what": "C2 window <-> ring connector J1 + plug",
+      "minGap": 18.16
+    },
+    {
+      "what": "C2 printed shell <-> LED ring board",
+      "minGap": 1.35,
+      "closestPart": "body_upper"
+    },
+    {
+      "what": "C2 printed shell <-> LED optics + caps",
+      "minGap": 4.18
+    },
+    {
+      "what": "C2 printed shell <-> J1 + plug",
+      "minGap": 11.66
+    },
+    {
+      "what": "C2 printed shell <-> ring carrier",
+      "minGap": 2.04
+    },
+    {
+      "what": "C2 printed shell <-> camera + 45 mm plug zone",
+      "minGap": 2.43
+    },
+    {
+      "what": "C2 thumbscrew sweep <-> LED ring board (back face)",
+      "minGap": 0.5
+    },
+    {
+      "what": "C2 ring carrier <-> thumbscrew sweep",
+      "minGap": 1.5
+    },
+    {
+      "what": "C2 camera bracket <-> thumbscrew sweep",
+      "minGap": 10.05
+    }
+  ],
+  "stability": {
+    "feetWorldXZ": [
+      [
+        220,
+        372
+      ],
+      [
+        334,
+        291
+      ],
+      [
+        348,
+        431
+      ]
+    ],
+    "estMass_g": 2060,
+    "centreOfMass": [
+      301,
+      164,
+      361
+    ],
+    "comInsideFeetTriangle": true,
+    "minDistComToTriangleEdge": 38,
+    "tipAngleDeg": 13.1,
+    "note": "PETG at 85% effective density, lens 110 g assumed"
+  },
+  "closestToBall": [
+    {
+      "part": "body_lower",
+      "gapToBallSurface": 385
+    },
+    {
+      "part": "bezel_c1",
+      "gapToBallSurface": 385
+    },
+    {
+      "part": "window_c1",
+      "gapToBallSurface": 389
+    },
+    {
+      "part": "baffle_c1",
+      "gapToBallSurface": 392
+    },
+    {
+      "part": "body_upper",
+      "gapToBallSurface": 404
+    },
+    {
+      "part": "hatch_c1",
+      "gapToBallSurface": 404
+    },
+    {
+      "part": "bezel_c2",
+      "gapToBallSurface": 408
+    },
+    {
+      "part": "window_c2",
+      "gapToBallSurface": 413
+    },
+    {
+      "part": "baffle_c2",
+      "gapToBallSurface": 416
+    },
+    {
+      "part": "ring_carrier_c1",
+      "gapToBallSurface": 420
+    },
+    {
+      "part": "lid",
+      "gapToBallSurface": 444
+    },
+    {
+      "part": "cam_bracket_c1",
+      "gapToBallSurface": 458
+    },
+    {
+      "part": "ring_carrier_c2",
+      "gapToBallSurface": 459
+    },
+    {
+      "part": "cam_bracket_c2",
+      "gapToBallSurface": 496
+    }
+  ],
+  "anchors": [
+    {
+      "plate": "bench",
+      "p": [
+        -21.5,
+        -83.9
+      ],
+      "world": [
+        320,
+        53,
+        405.2
+      ],
+      "skinDepth": 103.9
+    },
+    {
+      "plate": "bench",
+      "p": [
+        -18.6,
+        -33.1
+      ],
+      "world": [
+        294.4,
+        49.2,
+        361.4
+      ],
+      "skinDepth": 97.8
+    },
+    {
+      "plate": "bench",
+      "p": [
+        38.3,
+        -32.7
+      ],
+      "world": [
+        307.5,
+        102,
+        344.9
+      ],
+      "skinDepth": 78.2
+    }
+  ],
+  "box": {
+    "frameOrigin": [
+      263,
+      0,
+      312.1
+    ],
+    "frontNormalTowardBall": [
+      -0.581,
+      0,
+      -0.814
+    ],
+    "outerSize_WxH": [
+      180,
+      314
+    ],
+    "groundToTop": 326,
+    "underside": 12,
+    "lidPlaneY": 290.1,
+    "midSplitY": 160,
+    "windowCentresLocal": [
+      [
+        -29.9,
+        73.8,
+        0
+      ],
+      [
+        29.9,
+        229.6,
+        -16.7
+      ]
+    ],
+    "axialLensToWindowInner": [
+      13,
+      15
+    ],
+    "windowObliquity_deg": [
+      7.9,
+      19
+    ],
+    "kneeY": 134.7,
+    "upperFacetLean_deg": 10,
+    "frontTopOverhang": 33.7,
+    "overallDepth": 199.7
+  },
+  "flangeBolts": {
+    "body_lower|body_upper": 8,
+    "body_upper|lid": 6
+  },
+  "assemblySweeps": [
+    {
+      "step": "1 bench plate + C1 ring/carrier + C1 bracket + C1 camera lowered into body_lower (controller fitted)",
+      "path": [
+        [
+          0,
+          330,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "2 body_upper lowered onto body_lower",
+      "path": [
+        [
+          0,
+          330,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "3 C2 ring + carrier: down through the open top 60 mm to the -x side, then horizontally (perpendicular to its axis) into place",
+      "path": [
+        [
+          -44,
+          215.4,
+          40.5
+        ],
+        [
+          -44,
+          -4.6,
+          40.5
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "4 C2 camera bracket: down through the open top, last 12 mm onto the plate",
+      "path": [
+        [
+          -9.9,
+          224.1,
+          5.4
+        ],
+        [
+          -9.9,
+          4.1,
+          5.4
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "5 C2 camera body slid onto its bracket along the axis from behind",
+      "path": [
+        [
+          34,
+          28.6,
+          40.3
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "6 C1 lens pushed in from the front through the window opening + ring hole (thumbscrews out; last 5 mm = thread engagement not swept)",
+      "path": [
+        [
+          -46.2,
+          -10.2,
+          -76.6
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "6 C2 lens pushed in from the front through the window opening + ring hole (thumbscrews out; last 5 mm = thread engagement not swept)",
+      "path": [
+        [
+          -51.1,
+          -42.9,
+          -60.4
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "7 lid lowered",
+      "path": [
+        [
+          0,
+          150,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "8 C1 baffle in from the front along the C1 axis",
+      "path": [
+        [
+          -41,
+          -9,
+          -68.1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "8 C2 baffle in from the front along the C2 axis",
+      "path": [
+        [
+          -45.4,
+          -38.1,
+          -53.7
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "9 C1 window into the bezel recess",
+      "path": [
+        [
+          -34.9,
+          0,
+          -48.8
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "9 C2 window into the bezel recess",
+      "path": [
+        [
+          -34.4,
+          -10.4,
+          -48.1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "10 C1 bezel onto the window",
+      "path": [
+        [
+          -34.9,
+          0,
+          -48.8
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    },
+    {
+      "step": "10 C2 bezel onto the window",
+      "path": [
+        [
+          -34.4,
+          -10.4,
+          -48.1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "collisionFreeAlongPath": true,
+      "firstCollisionAfter_mm": null,
+      "worstOverlap_mm3": 0
+    }
+  ],
+  "leakTest": {
+    "rays": 3000,
+    "escaped": 20,
+    "note": "escapes expected only via vents, cable exits and screw holes"
+  },
+  "frames": {
+    "note": "pinhole model, ROI centred on the sensor, straight ball path (HLA 0), impact-to-exposure phase unknown -> min/mean/max over 100 phases",
+    "afterImpact": [
+      {
+        "shot": "wedge",
+        "speed_mps": 25,
+        "vla": 30,
+        "mode": "ROI 640x320",
+        "fps": 1180,
+        "C1": {
+          "ballFullyInView": {
+            "min": 5,
+            "mean": 5.78,
+            "max": 6
+          },
+          "ballCentreInView": {
+            "min": 6,
+            "mean": 6.96,
+            "max": 7
+          }
+        },
+        "C2": {
+          "ballFullyInView": {
+            "min": 7,
+            "mean": 7.07,
+            "max": 8
+          },
+          "ballCentreInView": {
+            "min": 8,
+            "mean": 8.21,
+            "max": 9
+          }
+        }
+      },
+      {
+        "shot": "wedge",
+        "speed_mps": 25,
+        "vla": 30,
+        "mode": "full 640x480",
+        "fps": 791,
+        "C1": {
+          "ballFullyInView": {
+            "min": 3,
+            "mean": 3.99,
+            "max": 4
+          },
+          "ballCentreInView": {
+            "min": 4,
+            "mean": 4.66,
+            "max": 5
+          }
+        },
+        "C2": {
+          "ballFullyInView": {
+            "min": 4,
+            "mean": 4.74,
+            "max": 5
+          },
+          "ballCentreInView": {
+            "min": 5,
+            "mean": 5.51,
+            "max": 6
+          }
+        }
+      },
+      {
+        "shot": "driver",
+        "speed_mps": 70,
+        "vla": 12,
+        "mode": "ROI 640x320",
+        "fps": 1180,
+        "C1": {
+          "ballFullyInView": {
+            "min": 2,
+            "mean": 2.14,
+            "max": 3
+          },
+          "ballCentreInView": {
+            "min": 2,
+            "mean": 2.5,
+            "max": 3
+          }
+        },
+        "C2": {
+          "ballFullyInView": {
+            "min": 2,
+            "mean": 2.41,
+            "max": 3
+          },
+          "ballCentreInView": {
+            "min": 2,
+            "mean": 2.8,
+            "max": 3
+          }
+        }
+      },
+      {
+        "shot": "driver",
+        "speed_mps": 70,
+        "vla": 12,
+        "mode": "full 640x480",
+        "fps": 791,
+        "C1": {
+          "ballFullyInView": {
+            "min": 1,
+            "mean": 1.43,
+            "max": 2
+          },
+          "ballCentreInView": {
+            "min": 1,
+            "mean": 1.68,
+            "max": 2
+          }
+        },
+        "C2": {
+          "ballFullyInView": {
+            "min": 1,
+            "mean": 1.62,
+            "max": 2
+          },
+          "ballCentreInView": {
+            "min": 1,
+            "mean": 1.88,
+            "max": 2
+          }
+        }
+      }
+    ],
+    "clubApproach_45mps_last100mm": [
+      {
+        "mode": "ROI 640x320",
+        "fps": 1180,
+        "approachWindow_ms": 2.22,
+        "idealFrames": 2.62,
+        "C1": {
+          "min": 2,
+          "max": 3,
+          "mean": 2.46,
+          "segmentFullyInView": false
+        },
+        "C2": {
+          "min": 2,
+          "max": 3,
+          "mean": 2.63,
+          "segmentFullyInView": true
+        }
+      },
+      {
+        "mode": "full 640x480",
+        "fps": 791,
+        "approachWindow_ms": 2.22,
+        "idealFrames": 1.76,
+        "C1": {
+          "min": 1,
+          "max": 2,
+          "mean": 1.65,
+          "segmentFullyInView": false
+        },
+        "C2": {
+          "min": 1,
+          "max": 2,
+          "mean": 1.76,
+          "segmentFullyInView": true
+        }
+      }
+    ]
+  },
+  "precisionEstimate": {
+    "model": "Monte Carlo, 0.3 px (1 sigma) centroid noise per camera and axis, f = 1250 px, 7 ball positions over the first 150 mm, midpoint triangulation, straight-line fit. ESTIMATE only (no lens distortion, no calibration error).",
+    "upright": {
+      "driver_vla12": {
+        "sigmaPx": 0.3,
+        "pathPoints": 7,
+        "pathLength_mm": 150,
+        "hlaStd_deg": 0.116,
+        "vlaStd_deg": 0.038,
+        "pointStd_mm": {
+          "x": 0.24,
+          "y": 0.133,
+          "z": 0.288
+        }
+      },
+      "wedge_vla30": {
+        "sigmaPx": 0.3,
+        "pathPoints": 7,
+        "pathLength_mm": 150,
+        "hlaStd_deg": 0.129,
+        "vlaStd_deg": 0.031,
+        "pointStd_mm": {
+          "x": 0.24,
+          "y": 0.133,
+          "z": 0.288
+        }
+      }
+    },
+    "v1_tower": {
+      "driver_vla12": {
+        "sigmaPx": 0.3,
+        "pathPoints": 7,
+        "pathLength_mm": 150,
+        "hlaStd_deg": 0.06,
+        "vlaStd_deg": 0.042,
+        "pointStd_mm": {
+          "x": 0.124,
+          "y": 0.119,
+          "z": 0.148
+        }
+      },
+      "wedge_vla30": {
+        "sigmaPx": 0.3,
+        "pathPoints": 7,
+        "pathLength_mm": 150,
+        "hlaStd_deg": 0.067,
+        "vlaStd_deg": 0.033,
+        "pointStd_mm": {
+          "x": 0.124,
+          "y": 0.119,
+          "z": 0.148
+        }
+      }
+    },
+    "convergence_deg": {
+      "upright": 23.61,
+      "v1_tower": 45.33
+    }
+  },
+  "rollSensitivity": {
+    "note": "systematic launch-angle error when one camera is rolled 0.1 deg about its axis after calibration (driver, VLA 12, HLA 0)",
+    "upright": [
+      {
+        "camera": "C1",
+        "rollError_deg": 0.1,
+        "hlaError_deg": -0.135,
+        "vlaError_deg": -0.075
+      },
+      {
+        "camera": "C2",
+        "rollError_deg": 0.1,
+        "hlaError_deg": 0.151,
+        "vlaError_deg": -0.005
+      }
+    ],
+    "v1_tower": [
+      {
+        "camera": "C1",
+        "rollError_deg": 0.1,
+        "hlaError_deg": -0.064,
+        "vlaError_deg": -0.085
+      },
+      {
+        "camera": "C2",
+        "rollError_deg": 0.1,
+        "hlaError_deg": 0.103,
+        "vlaError_deg": 0.002
+      }
+    ]
+  },
+  "parts": [
+    {
+      "name": "body_lower",
+      "bodies": 1,
+      "printSize": [
+        181.2,
+        171.6,
+        148
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0,
+        1,
+        0
+      ],
+      "overhang45_cm2": 146.4,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 5688,
+      "volume_cm3": 417.2,
+      "genus": 28
+    },
+    {
+      "name": "body_upper",
+      "bodies": 1,
+      "printSize": [
+        181.4,
+        194.6,
+        130.1
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0,
+        1,
+        0
+      ],
+      "overhang45_cm2": 76.5,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 2524,
+      "volume_cm3": 308.7,
+      "genus": 23
+    },
+    {
+      "name": "lid",
+      "bodies": 1,
+      "printSize": [
+        181.4,
+        199.3,
+        35.9
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0,
+        -1,
+        0
+      ],
+      "overhang45_cm2": 74.8,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 3396,
+      "volume_cm3": 196.7,
+      "genus": 8
+    },
+    {
+      "name": "bezel_c1",
+      "bodies": 1,
+      "printSize": [
+        104,
+        104,
+        8.5
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0.581,
+        0,
+        0.814
+      ],
+      "overhang45_cm2": 1.4,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 1922,
+      "volume_cm3": 29.2,
+      "genus": 5
+    },
+    {
+      "name": "bezel_c2",
+      "bodies": 1,
+      "printSize": [
+        104,
+        104,
+        8.5
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0.573,
+        0.174,
+        0.801
+      ],
+      "overhang45_cm2": 1.4,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 1922,
+      "volume_cm3": 29.2,
+      "genus": 5
+    },
+    {
+      "name": "hatch_c1",
+      "bodies": 1,
+      "printSize": [
+        59.1,
+        65.5,
+        4.2
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0.814,
+        0,
+        -0.581
+      ],
+      "overhang45_cm2": 0.8,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 556,
+      "volume_cm3": 12.3,
+      "genus": 4
+    },
+    {
+      "name": "ring_carrier_c1",
+      "bodies": 1,
+      "printSize": [
+        77.1,
+        77,
+        104
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        -0.823,
+        0.346,
+        0.45
+      ],
+      "overhang45_cm2": 17,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 1536,
+      "volume_cm3": 34.8,
+      "genus": 3
+    },
+    {
+      "name": "ring_carrier_c2",
+      "bodies": 1,
+      "printSize": [
+        76.5,
+        77.6,
+        104
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        -0.823,
+        0.346,
+        0.45
+      ],
+      "overhang45_cm2": 17.1,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 1526,
+      "volume_cm3": 34.8,
+      "genus": 3
+    },
+    {
+      "name": "cam_bracket_c1",
+      "bodies": 1,
+      "printSize": [
+        32,
+        32,
+        35.5
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        -0.823,
+        0.346,
+        0.45
+      ],
+      "overhang45_cm2": 2,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 1060,
+      "volume_cm3": 18.3,
+      "genus": 8
+    },
+    {
+      "name": "cam_bracket_c2",
+      "bodies": 1,
+      "printSize": [
+        32.3,
+        32.3,
+        39.8
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        -0.823,
+        0.346,
+        0.45
+      ],
+      "overhang45_cm2": 5.7,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 1172,
+      "volume_cm3": 19.9,
+      "genus": 8
+    },
+    {
+      "name": "baffle_c1",
+      "bodies": 1,
+      "printSize": [
+        91.2,
+        91.2,
+        25.9
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0.581,
+        0,
+        0.814
+      ],
+      "overhang45_cm2": 0,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 892,
+      "volume_cm3": 6.2,
+      "genus": 4
+    },
+    {
+      "name": "baffle_c2",
+      "bodies": 1,
+      "printSize": [
+        91.2,
+        91.2,
+        30.5
+      ],
+      "fitsBed": true,
+      "printUpWorld": [
+        0.573,
+        0.174,
+        0.801
+      ],
+      "overhang45_cm2": 0,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "degenerate": 0,
+      "triangles": 896,
+      "volume_cm3": 6.5,
+      "genus": 4
+    }
+  ],
+  "removedSlivers": [
+    {
+      "part": "body_lower",
+      "volume_mm3": -14
+    },
+    {
+      "part": "body_lower",
+      "volume_mm3": -7
+    },
+    {
+      "part": "body_upper",
+      "volume_mm3": -5
+    }
+  ],
+  "lid": {
+    "sightRefLocal": [
+      -10,
+      326,
+      60
+    ],
+    "sightRefWorld": [
+      289.7,
+      326,
+      366.7
+    ],
+    "refToBall_horizontal": {
+      "alongTarget_X": 289.7,
+      "awayFromGolfer_Z": 366.7,
+      "distance": 467.4
+    },
+    "note": "sight groove on the lid is parallel to world X (target line); the short notch points at the point under the ball"
+  }
+}

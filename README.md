@@ -92,7 +92,9 @@ hardware/
   led_ring/             850 nm strobe ring, aluminium PCB (KiCad 10 + fab outputs)
   controller/           Pico 2 strobe/trigger controller, 4-layer PCB (KiCad 10 + fab outputs)
   tools/kigen/          Python generator library (runs on KiCad's bundled Python)
-  enclosure/            Parametric 3D-printable housing (Node + manifold-3d), STL, previews
+  enclosure/            Four parametric 3D-printable housings (Node + manifold-3d), each
+                        with STL parts, previews and plate templates:
+                        tower/ (v1), lamp/ (desk-lamp style), box/ (flat box), upright/
 docs/
   reports/              Research report on camera launch monitors and the shopping list (Chinese)
   research/             Research notes behind the report (Chinese)

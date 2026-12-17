@@ -1,0 +1,160 @@
+{
+ "size": [
+  381,
+  100,
+  6
+ ],
+ "origin": "front-left corner seen from above (C1 end)",
+ "holes": [
+  {
+   "x": 38.9,
+   "y": 23.1,
+   "d": 3.4,
+   "what": "M3 countersunk from below (cradle)"
+  },
+  {
+   "x": 71.7,
+   "y": 32,
+   "d": 3.4,
+   "what": "M3 countersunk from below (cradle)"
+  },
+  {
+   "x": 24,
+   "y": 85.6,
+   "d": 3.4,
+   "what": "M3 countersunk from below (cradle)"
+  },
+  {
+   "x": 53,
+   "y": 93.4,
+   "d": 3.4,
+   "what": "M3 countersunk from below (cradle)"
+  },
+  {
+   "x": 36.9,
+   "y": 57.1,
+   "d": 7,
+   "what": "access 7 (camera screw)"
+  },
+  {
+   "x": 31.7,
+   "y": 76.5,
+   "d": 7,
+   "what": "access 7 (camera screw)"
+  },
+  {
+   "x": 56.2,
+   "y": 62.4,
+   "d": 7,
+   "what": "access 7 (camera screw)"
+  },
+  {
+   "x": 51,
+   "y": 81.7,
+   "d": 7,
+   "what": "access 7 (camera screw)"
+  },
+  {
+   "x": 310.8,
+   "y": 32.6,
+   "d": 3.4,
+   "what": "M3 countersunk from below (cradle)"
+  },
+  {
+   "x": 342.8,
+   "y": 21.1,
+   "d": 3.4,
+   "what": "M3 countersunk from below (cradle)"
+  },
+  {
+   "x": 334.4,
+   "y": 92.4,
+   "d": 3.4,
+   "what": "M3 countersunk from below (cradle)"
+  },
+  {
+   "x": 362.6,
+   "y": 82.2,
+   "d": 3.4,
+   "what": "M3 countersunk from below (cradle)"
+  },
+  {
+   "x": 328.6,
+   "y": 61.5,
+   "d": 7,
+   "what": "access 7 (camera screw)"
+  },
+  {
+   "x": 335.4,
+   "y": 80.4,
+   "d": 7,
+   "what": "access 7 (camera screw)"
+  },
+  {
+   "x": 347.4,
+   "y": 54.8,
+   "d": 7,
+   "what": "access 7 (camera screw)"
+  },
+  {
+   "x": 354.2,
+   "y": 73.7,
+   "d": 7,
+   "what": "access 7 (camera screw)"
+  },
+  {
+   "x": 190,
+   "y": 12,
+   "d": 5,
+   "what": "M6 tapped (levelling foot)"
+  },
+  {
+   "x": 12,
+   "y": 88,
+   "d": 5,
+   "what": "M6 tapped (levelling foot)"
+  },
+  {
+   "x": 369,
+   "y": 88,
+   "d": 5,
+   "what": "M6 tapped (levelling foot)"
+  },
+  {
+   "x": 130,
+   "y": 7,
+   "d": 3.3,
+   "what": "M4 tapped (shell, from below)"
+  },
+  {
+   "x": 130,
+   "y": 93,
+   "d": 3.3,
+   "what": "M4 tapped (shell, from below)"
+  },
+  {
+   "x": 250,
+   "y": 7,
+   "d": 3.3,
+   "what": "M4 tapped (shell, from below)"
+  },
+  {
+   "x": 250,
+   "y": 93,
+   "d": 3.3,
+   "what": "M4 tapped (shell, from below)"
+  },
+  {
+   "x": 221.2,
+   "y": 39.8,
+   "d": 2.5,
+   "what": "M3 tapped (controller standoff)"
+  },
+  {
+   "x": 158.8,
+   "y": 39.8,
+   "d": 2.5,
+   "what": "M3 tapped (controller standoff)"
+  }
+ ]
+}

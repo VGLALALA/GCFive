@@ -1,0 +1,1482 @@
+{
+  "version": "box",
+  "units": "mm, deg, g",
+  "box": {
+    "outer_u": [
+      -195,
+      196
+    ],
+    "length": 391,
+    "depth": 172,
+    "height": 129,
+    "top": 139,
+    "groundClearance": 10,
+    "lidSplitY": 131,
+    "yawFromTargetLine": 17.5,
+    "frontFaceNormal": [
+      -0.301,
+      0,
+      -0.954
+    ],
+    "walls": {
+      "front": 5,
+      "frontAtTrimCounterbore": 3.5,
+      "sideRearTop": 3,
+      "floor": 3
+    }
+  },
+  "optics": [
+    {
+      "camera": "C1",
+      "lensFront": [
+        50,
+        75,
+        419
+      ],
+      "distToBallCentre": 425.4,
+      "axisToBallAngle": 4.94,
+      "axisElevation": -5.12,
+      "axisAzimuthFromMinusZ": 2.32,
+      "toeInVsBoxNormal": 15.2,
+      "tilt": 1,
+      "roll": 0,
+      "mmPerPxAtBall": 0.34
+    },
+    {
+      "camera": "C2",
+      "lensFront": [
+        293.2,
+        75,
+        342.3
+      ],
+      "distToBallCentre": 453.9,
+      "axisToBallAngle": 3.79,
+      "axisElevation": -4.97,
+      "axisAzimuthFromMinusZ": 37.24,
+      "toeInVsBoxNormal": 19.7,
+      "tilt": 1,
+      "roll": 0,
+      "mmPerPxAtBall": 0.363
+    }
+  ],
+  "stereo": {
+    "convergenceAngleBetweenAxes": 34.78,
+    "angleBetweenLinesToBall": 33.52,
+    "baselineLensFronts": 255,
+    "boxYawFromTargetLine": 17.5
+  },
+  "lineOfSight": [
+    {
+      "camera": "C1",
+      "target": "ball (centre + 16 surface points)",
+      "rays": 85,
+      "blocked": 0,
+      "blockedBy": {}
+    },
+    {
+      "camera": "C1",
+      "target": "club/marker box X[-100,200] Y[0,120] Z[-40,40] (7x4x3 grid)",
+      "rays": 420,
+      "blocked": 0,
+      "blockedBy": {}
+    },
+    {
+      "camera": "C1",
+      "target": "FOV ROI 640x320 corner/edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {}
+    },
+    {
+      "camera": "C1",
+      "target": "FOV full 640x480 corner/edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {}
+    },
+    {
+      "camera": "C2",
+      "target": "ball (centre + 16 surface points)",
+      "rays": 85,
+      "blocked": 0,
+      "blockedBy": {}
+    },
+    {
+      "camera": "C2",
+      "target": "club/marker box X[-100,200] Y[0,120] Z[-40,40] (7x4x3 grid)",
+      "rays": 420,
+      "blocked": 0,
+      "blockedBy": {}
+    },
+    {
+      "camera": "C2",
+      "target": "FOV ROI 640x320 corner/edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {}
+    },
+    {
+      "camera": "C2",
+      "target": "FOV full 640x480 corner/edge rays to 700 mm",
+      "rays": 40,
+      "blocked": 0,
+      "blockedBy": {}
+    }
+  ],
+  "lineOfSightAllClear": true,
+  "clashes": [],
+  "clearances": [
+    {
+      "what": "C1 baffle tube <-> lens + filter",
+      "minGap": 0.38
+    },
+    {
+      "what": "C1 baffle <-> LED ring + optics",
+      "minGap": 0.4
+    },
+    {
+      "what": "C1 window <-> filter front",
+      "minGap": 8.24
+    },
+    {
+      "what": "C1 shell <-> LED ring/optics/caps",
+      "minGap": 10.07
+    },
+    {
+      "what": "C1 baffle <-> caps/J1",
+      "minGap": 0.8
+    },
+    {
+      "what": "C1 cradle <-> thumbscrew sweep",
+      "minGap": 1.49
+    },
+    {
+      "what": "C1 LED ring <-> thumbscrew sweep",
+      "minGap": 0.5
+    },
+    {
+      "what": "C1 shell <-> camera + plug zone",
+      "minGap": 3.33
+    },
+    {
+      "what": "C2 baffle tube <-> lens + filter",
+      "minGap": 0.38
+    },
+    {
+      "what": "C2 baffle <-> LED ring + optics",
+      "minGap": 0.4
+    },
+    {
+      "what": "C2 window <-> filter front",
+      "minGap": 7.06
+    },
+    {
+      "what": "C2 shell <-> LED ring/optics/caps",
+      "minGap": 8.95
+    },
+    {
+      "what": "C2 baffle <-> caps/J1",
+      "minGap": 0.8
+    },
+    {
+      "what": "C2 cradle <-> thumbscrew sweep",
+      "minGap": 1.49
+    },
+    {
+      "what": "C2 LED ring <-> thumbscrew sweep",
+      "minGap": 0.5
+    },
+    {
+      "what": "C2 shell <-> camera + plug zone",
+      "minGap": 3.74
+    },
+    {
+      "what": "shell <-> plate (pads touch by design)",
+      "minGap": 0
+    }
+  ],
+  "stability": {
+    "estMass_g": 2553,
+    "massBreakdown_g": {
+      "tray": 717,
+      "lid": 244,
+      "cradle": 314,
+      "baffle": 39,
+      "trim": 7,
+      "plate": 609,
+      "camera": 150,
+      "lens+filter": 250,
+      "ring": 90,
+      "window": 72,
+      "controller": 60
+    },
+    "centreOfMass": [
+      186,
+      57,
+      424
+    ],
+    "comInsideFeetTriangle": true,
+    "minDistComToTriangleEdge": 31.7,
+    "tipAngleDeg": 28.9,
+    "note": "PETG/ASA at 85% effective density; camera 75 g, lens+filter 125 g, ring 45 g ASSUMED"
+  },
+  "closestToBall": [
+    {
+      "part": "tray_left",
+      "gapToBallSurface": 367
+    },
+    {
+      "part": "tray_right",
+      "gapToBallSurface": 370
+    },
+    {
+      "part": "trim_c1",
+      "gapToBallSurface": 370
+    },
+    {
+      "part": "baffle_c1",
+      "gapToBallSurface": 376
+    }
+  ],
+  "leakTest": {
+    "rays": 2000,
+    "escaped": 8,
+    "note": "escapes only via vents, cable exits, feet/screw holes"
+  },
+  "layoutTradeoff": {
+    "note": "best C1 position (X >= 50) per box yaw and lens spacing keeping both lenses 420-480 mm from the ball; convergence = angle between the lines to AIM",
+    "rows": [
+      {
+        "psi": 0,
+        "base": 200,
+        "feasible": false
+      },
+      {
+        "psi": 0,
+        "base": 230,
+        "feasible": false
+      },
+      {
+        "psi": 0,
+        "base": 255,
+        "feasible": false
+      },
+      {
+        "psi": 0,
+        "base": 280,
+        "feasible": false
+      },
+      {
+        "psi": 5,
+        "base": 200,
+        "convergenceDeg": 26.1,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          249,
+          75,
+          397
+        ],
+        "dist": [
+          420,
+          471
+        ],
+        "toeInDeg": [
+          2.6,
+          23.6
+        ]
+      },
+      {
+        "psi": 5,
+        "base": 230,
+        "feasible": false
+      },
+      {
+        "psi": 5,
+        "base": 255,
+        "feasible": false
+      },
+      {
+        "psi": 5,
+        "base": 280,
+        "feasible": false
+      },
+      {
+        "psi": 10,
+        "base": 200,
+        "convergenceDeg": 26.9,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          247,
+          75,
+          379
+        ],
+        "dist": [
+          420,
+          456
+        ],
+        "toeInDeg": [
+          7.6,
+          19.4
+        ]
+      },
+      {
+        "psi": 10,
+        "base": 230,
+        "convergenceDeg": 30.5,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          277,
+          75,
+          374
+        ],
+        "dist": [
+          420,
+          468
+        ],
+        "toeInDeg": [
+          7.6,
+          23.1
+        ]
+      },
+      {
+        "psi": 10,
+        "base": 255,
+        "convergenceDeg": 33.4,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          301,
+          75,
+          370
+        ],
+        "dist": [
+          420,
+          480
+        ],
+        "toeInDeg": [
+          7.6,
+          26
+        ]
+      },
+      {
+        "psi": 10,
+        "base": 280,
+        "feasible": false
+      },
+      {
+        "psi": 12.5,
+        "base": 200,
+        "convergenceDeg": 27.3,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          245,
+          75,
+          371
+        ],
+        "dist": [
+          420,
+          448
+        ],
+        "toeInDeg": [
+          10.1,
+          17.3
+        ]
+      },
+      {
+        "psi": 12.5,
+        "base": 230,
+        "convergenceDeg": 31,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          275,
+          75,
+          364
+        ],
+        "dist": [
+          420,
+          459
+        ],
+        "toeInDeg": [
+          10.1,
+          21.1
+        ]
+      },
+      {
+        "psi": 12.5,
+        "base": 255,
+        "convergenceDeg": 34,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          299,
+          75,
+          359
+        ],
+        "dist": [
+          420,
+          470
+        ],
+        "toeInDeg": [
+          10.1,
+          24
+        ]
+      },
+      {
+        "psi": 12.5,
+        "base": 280,
+        "feasible": false
+      },
+      {
+        "psi": 15,
+        "base": 200,
+        "convergenceDeg": 27.6,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          243,
+          75,
+          362
+        ],
+        "dist": [
+          420,
+          440
+        ],
+        "toeInDeg": [
+          12.6,
+          15.1
+        ]
+      },
+      {
+        "psi": 15,
+        "base": 230,
+        "convergenceDeg": 31.5,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          272,
+          75,
+          354
+        ],
+        "dist": [
+          420,
+          450
+        ],
+        "toeInDeg": [
+          12.6,
+          19
+        ]
+      },
+      {
+        "psi": 15,
+        "base": 255,
+        "convergenceDeg": 34.6,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          296,
+          75,
+          348
+        ],
+        "dist": [
+          420,
+          460
+        ],
+        "toeInDeg": [
+          12.6,
+          22.1
+        ]
+      },
+      {
+        "psi": 15,
+        "base": 280,
+        "convergenceDeg": 37.5,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          320,
+          75,
+          342
+        ],
+        "dist": [
+          420,
+          471
+        ],
+        "toeInDeg": [
+          12.6,
+          25.1
+        ]
+      },
+      {
+        "psi": 17.5,
+        "base": 200,
+        "convergenceDeg": 27.9,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          241,
+          75,
+          354
+        ],
+        "dist": [
+          420,
+          431
+        ],
+        "toeInDeg": [
+          15.1,
+          12.9
+        ]
+      },
+      {
+        "psi": 17.5,
+        "base": 230,
+        "convergenceDeg": 31.9,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          269,
+          75,
+          345
+        ],
+        "dist": [
+          420,
+          441
+        ],
+        "toeInDeg": [
+          15.1,
+          16.9
+        ]
+      },
+      {
+        "psi": 17.5,
+        "base": 255,
+        "convergenceDeg": 35.1,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          293,
+          75,
+          337
+        ],
+        "dist": [
+          420,
+          450
+        ],
+        "toeInDeg": [
+          15.1,
+          20.1
+        ]
+      },
+      {
+        "psi": 17.5,
+        "base": 280,
+        "convergenceDeg": 38.2,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          317,
+          75,
+          330
+        ],
+        "dist": [
+          420,
+          461
+        ],
+        "toeInDeg": [
+          15.1,
+          23.2
+        ]
+      },
+      {
+        "psi": 20,
+        "base": 200,
+        "convergenceDeg": 28.1,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          238,
+          75,
+          346
+        ],
+        "dist": [
+          420,
+          423
+        ],
+        "toeInDeg": [
+          17.6,
+          10.7
+        ]
+      },
+      {
+        "psi": 20,
+        "base": 230,
+        "convergenceDeg": 32.3,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          266,
+          75,
+          335
+        ],
+        "dist": [
+          420,
+          431
+        ],
+        "toeInDeg": [
+          17.6,
+          14.8
+        ]
+      },
+      {
+        "psi": 20,
+        "base": 255,
+        "convergenceDeg": 35.6,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          290,
+          75,
+          327
+        ],
+        "dist": [
+          420,
+          440
+        ],
+        "toeInDeg": [
+          17.6,
+          18.1
+        ]
+      },
+      {
+        "psi": 20,
+        "base": 280,
+        "convergenceDeg": 38.8,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          313,
+          75,
+          318
+        ],
+        "dist": [
+          420,
+          450
+        ],
+        "toeInDeg": [
+          17.6,
+          21.4
+        ]
+      },
+      {
+        "psi": 25,
+        "base": 200,
+        "convergenceDeg": 28.4,
+        "C1": [
+          80,
+          75,
+          409
+        ],
+        "C2": [
+          261,
+          75,
+          324
+        ],
+        "dist": [
+          420,
+          420
+        ],
+        "toeInDeg": [
+          18.4,
+          10.1
+        ]
+      },
+      {
+        "psi": 25,
+        "base": 230,
+        "convergenceDeg": 32.7,
+        "C1": [
+          68,
+          75,
+          411
+        ],
+        "C2": [
+          276,
+          75,
+          314
+        ],
+        "dist": [
+          420,
+          422
+        ],
+        "toeInDeg": [
+          20.1,
+          12.8
+        ]
+      },
+      {
+        "psi": 25,
+        "base": 255,
+        "convergenceDeg": 36.4,
+        "C1": [
+          55,
+          75,
+          413
+        ],
+        "C2": [
+          286,
+          75,
+          305
+        ],
+        "dist": [
+          420,
+          422
+        ],
+        "toeInDeg": [
+          22,
+          14.7
+        ]
+      },
+      {
+        "psi": 25,
+        "base": 280,
+        "convergenceDeg": 39.9,
+        "C1": [
+          50,
+          75,
+          414
+        ],
+        "C2": [
+          304,
+          75,
+          296
+        ],
+        "dist": [
+          420,
+          427
+        ],
+        "toeInDeg": [
+          22.6,
+          17.5
+        ]
+      }
+    ],
+    "parallelReference": [
+      {
+        "psi": 0,
+        "C1": [
+          75,
+          75,
+          400
+        ],
+        "C2": [
+          325,
+          75,
+          400
+        ],
+        "convergenceDeg": 30,
+        "dist": [
+          410,
+          518
+        ],
+        "note": "violates 420-480 mm"
+      },
+      {
+        "psi": 0,
+        "C1": [
+          60,
+          75,
+          400
+        ],
+        "C2": [
+          315,
+          75,
+          400
+        ],
+        "convergenceDeg": 31.2,
+        "dist": [
+          408,
+          512
+        ],
+        "note": "violates 420-480 mm"
+      }
+    ]
+  },
+  "highLaunch": {
+    "chosen": {
+      "tilt": 1,
+      "roll": [
+        0,
+        0
+      ],
+      "aim": [
+        33,
+        30,
+        0
+      ]
+    },
+    "notes": [
+      "frames = whole ball inside the image, worst case over HLA -5/0/+5 and over exposure phase (floor of visible time x fps); ballistic, no drag",
+      "club = face reference points (centre, top Y=45, heel/toe Z=+-30, low Y=8) over the last 100 mm before contact; frames = worst visible travel / (45 m/s / fps)",
+      "C1 sits 50 mm forward of the ball and 425 mm away: AIM was moved from (40,30,0) to (33,30,0) so that the C1 axis stays <= 5 deg from the ball; tilt > ~1.2 deg breaks that limit for C1"
+    ],
+    "chosenDesign": {
+      "ROI 640x320 @1180": [
+        {
+          "camera": "C1",
+          "wedge 25 m/s VLA 30": {
+            "framesAfterImpact": 4,
+            "avg": 4.5,
+            "visibleTravel_mm": 96
+          },
+          "driver 70 m/s VLA 12": {
+            "framesAfterImpact": 2,
+            "avg": 2,
+            "visibleTravel_mm": 119
+          },
+          "club 45 m/s, last 100 mm": {
+            "visibleTravel_mm": 46.5,
+            "frames": 1.22,
+            "maxPossible": 2.62
+          },
+          "ballAtRest_px": [
+            -97,
+            -47
+          ]
+        },
+        {
+          "camera": "C2",
+          "wedge 25 m/s VLA 30": {
+            "framesAfterImpact": 4,
+            "avg": 4.6,
+            "visibleTravel_mm": 97
+          },
+          "driver 70 m/s VLA 12": {
+            "framesAfterImpact": 2,
+            "avg": 2.1,
+            "visibleTravel_mm": 125
+          },
+          "club 45 m/s, last 100 mm": {
+            "visibleTravel_mm": 81,
+            "frames": 2.12,
+            "maxPossible": 2.62
+          },
+          "ballAtRest_px": [
+            -73,
+            -40
+          ]
+        }
+      ],
+      "full 640x480 @791": [
+        {
+          "camera": "C1",
+          "wedge 25 m/s VLA 30": {
+            "framesAfterImpact": 4,
+            "avg": 4.2,
+            "visibleTravel_mm": 134
+          },
+          "driver 70 m/s VLA 12": {
+            "framesAfterImpact": 1,
+            "avg": 1.3,
+            "visibleTravel_mm": 119
+          },
+          "club 45 m/s, last 100 mm": {
+            "visibleTravel_mm": 46.5,
+            "frames": 0.82,
+            "maxPossible": 1.76
+          },
+          "ballAtRest_px": [
+            -97,
+            -47
+          ]
+        },
+        {
+          "camera": "C2",
+          "wedge 25 m/s VLA 30": {
+            "framesAfterImpact": 4,
+            "avg": 4.4,
+            "visibleTravel_mm": 140
+          },
+          "driver 70 m/s VLA 12": {
+            "framesAfterImpact": 1,
+            "avg": 1.4,
+            "visibleTravel_mm": 125
+          },
+          "club 45 m/s, last 100 mm": {
+            "visibleTravel_mm": 81,
+            "frames": 1.42,
+            "maxPossible": 1.76
+          },
+          "ballAtRest_px": [
+            -73,
+            -40
+          ]
+        }
+      ]
+    },
+    "tiltRollTable": [
+      {
+        "tilt": 0,
+        "roll": 0,
+        "axisToBallDeg": "4.6/3.4",
+        "ROI1180_wedge": "3/3",
+        "ROI1180_driver": "2/2",
+        "ROI1180_club": "1.22/2.12",
+        "full791_wedge": "4/4",
+        "full791_driver": "1/1",
+        "full791_club": "0.82/1.42"
+      },
+      {
+        "tilt": 0,
+        "roll": 10,
+        "axisToBallDeg": "4.6/3.4",
+        "ROI1180_wedge": "4/4",
+        "ROI1180_driver": "1/2",
+        "ROI1180_club": "1.21/2.18",
+        "full791_wedge": "3/4",
+        "full791_driver": "1/1",
+        "full791_club": "0.81/1.46"
+      },
+      {
+        "tilt": 1,
+        "roll": 0,
+        "axisToBallDeg": "4.9/3.8",
+        "ROI1180_wedge": "4/4",
+        "ROI1180_driver": "2/2",
+        "ROI1180_club": "1.22/2.12",
+        "full791_wedge": "4/4",
+        "full791_driver": "1/1",
+        "full791_club": "0.82/1.42"
+      },
+      {
+        "tilt": 1,
+        "roll": 10,
+        "axisToBallDeg": "4.9/3.8",
+        "ROI1180_wedge": "5/5",
+        "ROI1180_driver": "2/2",
+        "ROI1180_club": "1.17/2.12",
+        "full791_wedge": "3/4",
+        "full791_driver": "1/1",
+        "full791_club": "0.78/1.42"
+      },
+      {
+        "tilt": 2,
+        "roll": 0,
+        "axisToBallDeg": "5.4/4.4",
+        "ROI1180_wedge": "5/5",
+        "ROI1180_driver": "2/2",
+        "ROI1180_club": "1.21/2.11",
+        "full791_wedge": "4/4",
+        "full791_driver": "1/1",
+        "full791_club": "0.81/1.42"
+      },
+      {
+        "tilt": 2,
+        "roll": 10,
+        "axisToBallDeg": "5.4/4.4",
+        "ROI1180_wedge": "6/6",
+        "ROI1180_driver": "2/2",
+        "ROI1180_club": "1.14/2.06",
+        "full791_wedge": "4/4",
+        "full791_driver": "1/1",
+        "full791_club": "0.76/1.38"
+      },
+      {
+        "tilt": 3,
+        "roll": 0,
+        "axisToBallDeg": "6.1/5.1",
+        "ROI1180_wedge": "5/5",
+        "ROI1180_driver": "2/2",
+        "ROI1180_club": "1.21/2.11",
+        "full791_wedge": "4/4",
+        "full791_driver": "1/1",
+        "full791_club": "0.81/1.42"
+      },
+      {
+        "tilt": 3,
+        "roll": 10,
+        "axisToBallDeg": "6.1/5.1",
+        "ROI1180_wedge": "6/6",
+        "ROI1180_driver": "2/2",
+        "ROI1180_club": "1.1/1.98",
+        "full791_wedge": "4/4",
+        "full791_driver": "1/1",
+        "full791_club": "0.74/1.33"
+      },
+      {
+        "tilt": 4,
+        "roll": 0,
+        "axisToBallDeg": "6.8/5.9",
+        "ROI1180_wedge": "n/a/n/a",
+        "ROI1180_driver": "n/a/n/a",
+        "ROI1180_club": "1.21/2.11",
+        "full791_wedge": "4/4",
+        "full791_driver": "1/1",
+        "full791_club": "0.81/1.42"
+      },
+      {
+        "tilt": 4,
+        "roll": 10,
+        "axisToBallDeg": "6.8/5.9",
+        "ROI1180_wedge": "6/6",
+        "ROI1180_driver": "2/2",
+        "ROI1180_club": "1.06/1.91",
+        "full791_wedge": "4/4",
+        "full791_driver": "1/1",
+        "full791_club": "0.71/1.28"
+      }
+    ],
+    "v1ForComparison": {
+      "ROI 640x320 @1180": [
+        {
+          "camera": "v1 C1",
+          "wedge 25 m/s VLA 30": {
+            "framesAfterImpact": 4,
+            "avg": 4.9,
+            "visibleTravel_mm": 103
+          },
+          "driver 70 m/s VLA 12": {
+            "framesAfterImpact": 2,
+            "avg": 2.2,
+            "visibleTravel_mm": 128
+          },
+          "club 45 m/s, last 100 mm": {
+            "visibleTravel_mm": 56,
+            "frames": 1.47,
+            "maxPossible": 2.62
+          },
+          "ballAtRest_px": [
+            -102,
+            3
+          ]
+        },
+        {
+          "camera": "v1 C2",
+          "wedge 25 m/s VLA 30": {
+            "framesAfterImpact": 6,
+            "avg": 6.5,
+            "visibleTravel_mm": 137
+          },
+          "driver 70 m/s VLA 12": {
+            "framesAfterImpact": 1,
+            "avg": 1.7,
+            "visibleTravel_mm": 98
+          },
+          "club 45 m/s, last 100 mm": {
+            "visibleTravel_mm": 27.5,
+            "frames": 0.72,
+            "maxPossible": 2.62
+          },
+          "ballAtRest_px": [
+            -84,
+            44
+          ]
+        }
+      ],
+      "full 640x480 @791": [
+        {
+          "camera": "v1 C1",
+          "wedge 25 m/s VLA 30": {
+            "framesAfterImpact": 4,
+            "avg": 4.2,
+            "visibleTravel_mm": 134
+          },
+          "driver 70 m/s VLA 12": {
+            "framesAfterImpact": 1,
+            "avg": 1.4,
+            "visibleTravel_mm": 128
+          },
+          "club 45 m/s, last 100 mm": {
+            "visibleTravel_mm": 56,
+            "frames": 0.98,
+            "maxPossible": 1.76
+          },
+          "ballAtRest_px": [
+            -102,
+            3
+          ]
+        },
+        {
+          "camera": "v1 C2",
+          "wedge 25 m/s VLA 30": {
+            "framesAfterImpact": 4,
+            "avg": 4.3,
+            "visibleTravel_mm": 137
+          },
+          "driver 70 m/s VLA 12": {
+            "framesAfterImpact": 1,
+            "avg": 1.5,
+            "visibleTravel_mm": 131
+          },
+          "club 45 m/s, last 100 mm": {
+            "visibleTravel_mm": 73.5,
+            "frames": 1.29,
+            "maxPossible": 1.76
+          },
+          "ballAtRest_px": [
+            -84,
+            44
+          ]
+        }
+      ]
+    }
+  },
+  "precisionEstimate": {
+    "model": "ESTIMATE: each camera 0.3 px centroid noise (1-sigma), f = 1250 px, independent; least-squares triangulation covariance at the ball; launch angle from a straight-line fit through the N ball positions seen by BOTH cameras at 1180 fps (incl. the impact frame)",
+    "pointSigma_mm": {
+      "box": {
+        "X": 0.122,
+        "Y": 0.081,
+        "Z": 0.239
+      },
+      "v1": {
+        "X": 0.129,
+        "Y": 0.121,
+        "Z": 0.153
+      }
+    },
+    "convergenceDeg": {
+      "box": 34.78,
+      "v1": 45.3
+    },
+    "shots": [
+      {
+        "shot": "wedge 25 m/s VLA 30",
+        "box": {
+          "N": 5,
+          "sigmaPerp_mm": {
+            "vertical": 0.078,
+            "lateralZ": 0.239
+          },
+          "HLA_deg": 0.205,
+          "VLA_deg": 0.066
+        },
+        "v1": {
+          "N": 5,
+          "sigmaPerp_mm": {
+            "vertical": 0.083,
+            "lateralZ": 0.153
+          },
+          "HLA_deg": 0.131,
+          "VLA_deg": 0.071
+        },
+        "sameN5": {
+          "box": {
+            "sigmaPerp_mm": {
+              "vertical": 0.078,
+              "lateralZ": 0.239
+            },
+            "HLA_deg": 0.205,
+            "VLA_deg": 0.066
+          },
+          "v1": {
+            "sigmaPerp_mm": {
+              "vertical": 0.083,
+              "lateralZ": 0.153
+            },
+            "HLA_deg": 0.131,
+            "VLA_deg": 0.071
+          }
+        }
+      },
+      {
+        "shot": "driver 70 m/s VLA 12",
+        "box": {
+          "N": 3,
+          "sigmaPerp_mm": {
+            "vertical": 0.076,
+            "lateralZ": 0.239
+          },
+          "HLA_deg": 0.163,
+          "VLA_deg": 0.052
+        },
+        "v1": {
+          "N": 2,
+          "sigmaPerp_mm": {
+            "vertical": 0.104,
+            "lateralZ": 0.153
+          },
+          "HLA_deg": 0.209,
+          "VLA_deg": 0.142
+        },
+        "sameN5": {
+          "box": {
+            "sigmaPerp_mm": {
+              "vertical": 0.076,
+              "lateralZ": 0.239
+            },
+            "HLA_deg": 0.073,
+            "VLA_deg": 0.023
+          },
+          "v1": {
+            "sigmaPerp_mm": {
+              "vertical": 0.104,
+              "lateralZ": 0.153
+            },
+            "HLA_deg": 0.047,
+            "VLA_deg": 0.032
+          }
+        }
+      }
+    ]
+  },
+  "setup": {
+    "sightRefPoint": [
+      85,
+      139,
+      423
+    ],
+    "sightRefHorizontalDistToBall": 431,
+    "frontFaceEnd_C1side_ground": [
+      -22,
+      415
+    ],
+    "frontFaceEnd_C2side_ground": [
+      351,
+      297
+    ],
+    "note": "X/Z of the two ends of the front face (outer face plane, at the extremes of the box length incl. rounded corners extrapolated) on the ground; groove on the lid is parallel to the target line, notch points at the ball"
+  },
+  "parts": [
+    {
+      "name": "tray_left",
+      "bodies": 1,
+      "printSize": [
+        173.5,
+        196.3,
+        121
+      ],
+      "fitsBed": true,
+      "overhang45_cm2": 22,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 5454,
+      "volume_cm3": 331,
+      "genus": 23
+    },
+    {
+      "name": "tray_right",
+      "bodies": 1,
+      "printSize": [
+        173.5,
+        197.3,
+        121
+      ],
+      "fitsBed": true,
+      "overhang45_cm2": 21.5,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 5256,
+      "volume_cm3": 333.5,
+      "genus": 21
+    },
+    {
+      "name": "lid_left",
+      "bodies": 1,
+      "printSize": [
+        173.5,
+        196.3,
+        12
+      ],
+      "fitsBed": true,
+      "overhang45_cm2": 0,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1548,
+      "volume_cm3": 112,
+      "genus": 3
+    },
+    {
+      "name": "lid_right",
+      "bodies": 1,
+      "printSize": [
+        173.5,
+        197.3,
+        12
+      ],
+      "fitsBed": true,
+      "overhang45_cm2": 1.2,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1782,
+      "volume_cm3": 113.6,
+      "genus": 3
+    },
+    {
+      "name": "cradle_c1",
+      "bodies": 1,
+      "printSize": [
+        100.1,
+        100.5,
+        108.8
+      ],
+      "fitsBed": true,
+      "overhang45_cm2": 6.1,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 2154,
+      "volume_cm3": 145.8,
+      "genus": 5
+    },
+    {
+      "name": "cradle_c2",
+      "bodies": 1,
+      "printSize": [
+        100.1,
+        100.5,
+        108.8
+      ],
+      "fitsBed": true,
+      "overhang45_cm2": 6.1,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 2156,
+      "volume_cm3": 145.4,
+      "genus": 5
+    },
+    {
+      "name": "baffle_c1",
+      "bodies": 1,
+      "printSize": [
+        120,
+        110,
+        33.5
+      ],
+      "fitsBed": true,
+      "overhang45_cm2": 34,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1696,
+      "volume_cm3": 17.7,
+      "genus": 6
+    },
+    {
+      "name": "baffle_c2",
+      "bodies": 1,
+      "printSize": [
+        120,
+        110,
+        34.7
+      ],
+      "fitsBed": true,
+      "overhang45_cm2": 33.9,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 1696,
+      "volume_cm3": 18.1,
+      "genus": 6
+    },
+    {
+      "name": "trim_c1",
+      "bodies": 1,
+      "printSize": [
+        99.8,
+        99.8,
+        1.5
+      ],
+      "fitsBed": true,
+      "overhang45_cm2": 0,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 768,
+      "volume_cm3": 3.4,
+      "genus": 1
+    },
+    {
+      "name": "trim_c2",
+      "bodies": 1,
+      "printSize": [
+        99.8,
+        99.8,
+        1.5
+      ],
+      "fitsBed": true,
+      "overhang45_cm2": 0,
+      "manifold": true,
+      "badEdgeUse": 0,
+      "badDirected": 0,
+      "triangles": 768,
+      "volume_cm3": 3.4,
+      "genus": 1
+    }
+  ],
+  "removedSlivers": [],
+  "trayFlangeBolts": 8,
+  "plate": {
+    "size": [
+      381,
+      6,
+      100
+    ],
+    "holes": 25
+  }
+}
