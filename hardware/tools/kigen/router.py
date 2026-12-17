@@ -12,6 +12,7 @@ Model
 * A single global clearance is used (the largest the board needs), so every DRC clearance
   between different nets is satisfied by construction.
 """
+
 import heapq
 import math
 
@@ -43,8 +44,19 @@ def _chain(ch):
 
 
 class Router:
-    def __init__(self, B, layers, grid, widths, clearance, edge_clear, via=None, layer_cost=None,
-                 via_cost=30.0, hole_clear=0.3):
+    def __init__(
+        self,
+        B,
+        layers,
+        grid,
+        widths,
+        clearance,
+        edge_clear,
+        via=None,
+        layer_cost=None,
+        via_cost=30.0,
+        hole_clear=0.3,
+    ):
         """widths: list of track widths that will be used. via: (diameter, drill) or None."""
         self.B = B
         self.layers = layers
@@ -66,9 +78,12 @@ class Router:
         self.widths = sorted(set(widths))
         self.cu = np.full((self.L, self.ny, self.nx), -1, dtype=np.int32)
         self.trk = np.full((self.L, self.ny, self.nx), -1, dtype=np.int32)
-        self.halo = {w: np.full((self.L, self.ny, self.nx), -1, dtype=np.int32) for w in self.widths}
+        self.halo = {
+            w: np.full((self.L, self.ny, self.nx), -1, dtype=np.int32)
+            for w in self.widths
+        }
         if via:
-            self.halo['via'] = np.full((self.L, self.ny, self.nx), -1, dtype=np.int32)
+            self.halo["via"] = np.full((self.L, self.ny, self.nx), -1, dtype=np.int32)
         self.tracks, self.vias = [], []
         self._outline()
         self._pads()
@@ -81,7 +96,7 @@ class Router:
         return self.netid[name]
 
     def r_of(self, key):
-        if key == 'via':
+        if key == "via":
             return self.via[0] / 2 + self.cl + 0.75 * self.g
         return key / 2 + self.cl + 0.75 * self.g
 
@@ -92,8 +107,10 @@ class Router:
         return round(self.x0 + i * self.g, 4), round(self.y0 + j * self.g, 4)
 
     def _win(self, xmin, ymin, xmax, ymax):
-        i0 = max(0, int((xmin - self.x0) / self.g)); i1 = min(self.nx, int((xmax - self.x0) / self.g) + 2)
-        j0 = max(0, int((ymin - self.y0) / self.g)); j1 = min(self.ny, int((ymax - self.y0) / self.g) + 2)
+        i0 = max(0, int((xmin - self.x0) / self.g))
+        i1 = min(self.nx, int((xmax - self.x0) / self.g) + 2)
+        j0 = max(0, int((ymin - self.y0) / self.g))
+        j1 = min(self.ny, int((ymax - self.y0) / self.g) + 2)
         return j0, j1, i0, i1
 
     def poly_mask(self, polys, inflate=0.0):
@@ -109,10 +126,13 @@ class Router:
             dmin = np.full(X.shape, np.inf) if inflate > 0 else None
             n = len(P)
             for k in range(n):
-                ax, ay = P[k]; bx, by = P[(k + 1) % n]
+                ax, ay = P[k]
+                bx, by = P[(k + 1) % n]
                 cond = (ay > Y) != (by > Y)
-                with np.errstate(divide='ignore', invalid='ignore'):
-                    xint = (bx - ax) * (Y - ay) / np.where(by - ay == 0, 1e-30, by - ay) + ax
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    xint = (bx - ax) * (Y - ay) / np.where(
+                        by - ay == 0, 1e-30, by - ay
+                    ) + ax
                 inside ^= cond & (X < xint)
                 if inflate > 0:
                     dmin = np.minimum(dmin, _seg_dist(X, Y, ax, ay, bx, by))
@@ -121,14 +141,19 @@ class Router:
         return out
 
     def seg_mask(self, a, b, r):
-        j0, j1, i0, i1 = self._win(min(a[0], b[0]) - r, min(a[1], b[1]) - r, max(a[0], b[0]) + r, max(a[1], b[1]) + r)
+        j0, j1, i0, i1 = self._win(
+            min(a[0], b[0]) - r,
+            min(a[1], b[1]) - r,
+            max(a[0], b[0]) + r,
+            max(a[1], b[1]) + r,
+        )
         if j0 >= j1 or i0 >= i1:
             return []
         X, Y = np.meshgrid(self.xs[i0:i1], self.ys[j0:j1])
         return [(j0, j1, i0, i1, _seg_dist(X, Y, a[0], a[1], b[0], b[1]) <= r)]
 
     def _mark(self, arr, li, owner, regions):
-        for (j0, j1, i0, i1, m) in regions:
+        for j0, j1, i0, i1, m in regions:
             sub = arr[li, j0:j1, i0:i1]
             if owner < 0:
                 sub[m] = -2
@@ -146,20 +171,22 @@ class Router:
         for k in range(polys.OutlineCount()):
             o = _chain(polys.Outline(k))
             edges.append(o)
-            for (j0, j1, i0, i1, m) in self.poly_mask([o]):
+            for j0, j1, i0, i1, m in self.poly_mask([o]):
                 inside[j0:j1, i0:i1] |= m
             for h in range(polys.HoleCount(k)):
                 hp = _chain(polys.Hole(k, h))
                 edges.append(hp)
-                for (j0, j1, i0, i1, m) in self.poly_mask([hp]):
+                for j0, j1, i0, i1, m in self.poly_mask([hp]):
                     inside[j0:j1, i0:i1] &= ~m
         for key in self.halo:
-            w = self.via[0] if key == 'via' else key
+            w = self.via[0] if key == "via" else key
             r = self.edge_clear + w / 2 + 0.75 * self.g
             near = np.zeros((self.ny, self.nx), dtype=bool)
             for poly in edges:
                 for k in range(len(poly)):
-                    for (j0, j1, i0, i1, m) in self.seg_mask(poly[k], poly[(k + 1) % len(poly)], r):
+                    for j0, j1, i0, i1, m in self.seg_mask(
+                        poly[k], poly[(k + 1) % len(poly)], r
+                    ):
                         near[j0:j1, i0:i1] |= m
             for li in range(self.L):
                 self.halo[key][li][~inside | near] = -2
@@ -171,7 +198,7 @@ class Router:
                 continue
             pts = _chain(z.Outline().Outline(0))
             for key in self.halo:
-                if key == 'via':
+                if key == "via":
                     if not z.GetDoNotAllowVias():
                         continue
                     r = self.via[0] / 2 + 0.75 * self.g
@@ -192,11 +219,11 @@ class Router:
                 if attr in (pcbnew.PAD_ATTRIB_NPTH, pcbnew.PAD_ATTRIB_PTH):
                     hr = mm(max(pad.GetDrillSize().x, pad.GetDrillSize().y)) / 2
                     for key in self.halo:
-                        w = self.via[0] if key == 'via' else key
+                        w = self.via[0] if key == "via" else key
                         r = hr + self.hole_clear + w / 2 + 0.75 * self.g
                         regs = self.seg_mask((mm(c.x), mm(c.y)), (mm(c.x), mm(c.y)), r)
                         for li in range(self.L):
-                            if attr == pcbnew.PAD_ATTRIB_NPTH or key == 'via':
+                            if attr == pcbnew.PAD_ATTRIB_NPTH or key == "via":
                                 self._mark(self.halo[key], li, -2, regs)
                 if attr == pcbnew.PAD_ATTRIB_NPTH:
                     continue
@@ -205,16 +232,25 @@ class Router:
                     if not pad.IsOnLayer(lay):
                         continue
                     poly = pcbnew.SHAPE_POLY_SET()
-                    pad.TransformShapeToPolygon(poly, lay, 0, int(0.005 * MM), pcbnew.ERROR_OUTSIDE)
-                    chains = [_chain(poly.Outline(i)) for i in range(poly.OutlineCount())]
+                    pad.TransformShapeToPolygon(
+                        poly, lay, 0, int(0.005 * MM), pcbnew.ERROR_OUTSIDE
+                    )
+                    chains = [
+                        _chain(poly.Outline(i)) for i in range(poly.OutlineCount())
+                    ]
                     self._mark(self.cu, li, owner, self.poly_mask(chains))
                     for key in self.halo:
-                        self._mark(self.halo[key], li, owner, self.poly_mask(chains, inflate=self.r_of(key)))
+                        self._mark(
+                            self.halo[key],
+                            li,
+                            owner,
+                            self.poly_mask(chains, inflate=self.r_of(key)),
+                        )
 
     def block(self, pts, layers_idx=None, keys=None):
         regs = self.poly_mask([pts])
-        for key in (keys or list(self.halo)):
-            for li in (layers_idx if layers_idx is not None else range(self.L)):
+        for key in keys or list(self.halo):
+            for li in layers_idx if layers_idx is not None else range(self.L):
                 self._mark(self.halo[key], li, -2, regs)
 
     # --------------------------------------------------------------- copper add
@@ -224,7 +260,12 @@ class Router:
             self._mark(self.cu, li, owner, self.seg_mask(a, b, width / 2))
             self._mark(self.trk, li, owner, self.seg_mask(a, b, width / 2))
             for key in self.halo:
-                self._mark(self.halo[key], li, owner, self.seg_mask(a, b, width / 2 + self.r_of(key)))
+                self._mark(
+                    self.halo[key],
+                    li,
+                    owner,
+                    self.seg_mask(a, b, width / 2 + self.r_of(key)),
+                )
         if emit:
             self.tracks.append((net, li, list(pts), width))
 
@@ -236,24 +277,39 @@ class Router:
             self._mark(self.trk, li, owner, self.seg_mask(pt, pt, d / 2))
             for key in self.halo:
                 extra = 0.0
-                self._mark(self.halo[key], li, owner, self.seg_mask(pt, pt, d / 2 + self.r_of(key) + extra))
+                self._mark(
+                    self.halo[key],
+                    li,
+                    owner,
+                    self.seg_mask(pt, pt, d / 2 + self.r_of(key) + extra),
+                )
         # hole-to-hole: no other via (any net) closer than drill + 0.3 mm centre-to-centre margin
         r_h = self.via[1] + 0.3 + 0.75 * self.g
         for li in range(self.L):
-            self._mark(self.halo['via'], li, -2, self.seg_mask(pt, pt, r_h))
+            self._mark(self.halo["via"], li, -2, self.seg_mask(pt, pt, r_h))
         self.vias.append((net, pt))
 
     # ------------------------------------------------------------------ search
-    def connect(self, net, pads, width, join_existing=True, layers_only=None, max_expand=4_000_000,
-                via_ok=True):
+    def connect(
+        self,
+        net,
+        pads,
+        width,
+        join_existing=True,
+        layers_only=None,
+        max_expand=4_000_000,
+        via_ok=True,
+    ):
         """Connect all `pads` (pcbnew PADs) of `net`. Returns list of unconnected pads (empty = ok)."""
         owner = self.nid(net)
         H = self.halo[width]
         lay_ok = [layers_only is None or li in layers_only for li in range(self.L)]
-        allowed = [((H[li] == -1) | (H[li] == owner)) & lay_ok[li] for li in range(self.L)]
+        allowed = [
+            ((H[li] == -1) | (H[li] == owner)) & lay_ok[li] for li in range(self.L)
+        ]
         vok = None
         if self.via and via_ok:
-            HV = self.halo['via']
+            HV = self.halo["via"]
             vok = np.ones((self.ny, self.nx), dtype=bool)
             for li in range(self.L):
                 vok &= (HV[li] == -1) | (HV[li] == owner)
@@ -264,9 +320,11 @@ class Router:
                 if not pad.IsOnLayer(lay) or not lay_ok[li]:
                     continue
                 poly = pcbnew.SHAPE_POLY_SET()
-                pad.TransformShapeToPolygon(poly, lay, 0, int(0.005 * MM), pcbnew.ERROR_INSIDE)
+                pad.TransformShapeToPolygon(
+                    poly, lay, 0, int(0.005 * MM), pcbnew.ERROR_INSIDE
+                )
                 chains = [_chain(poly.Outline(i)) for i in range(poly.OutlineCount())]
-                for (j0, j1, i0, i1, m) in self.poly_mask(chains):
+                for j0, j1, i0, i1, m in self.poly_mask(chains):
                     js, is_ = np.nonzero(m & allowed[li][j0:j1, i0:i1])
                     for j, i in zip(js, is_):
                         cells.add((li, int(j0 + j), int(i0 + i)))
@@ -284,7 +342,9 @@ class Router:
                     continue
                 js, is_ = np.nonzero((self.trk[li] == owner) & allowed[li])
                 tree |= {(li, int(j), int(i)) for j, i in zip(js, is_)}
-        remaining = [k for k in range(len(groups)) if groups[k] and not (groups[k] & tree)]
+        remaining = [
+            k for k in range(len(groups)) if groups[k] and not (groups[k] & tree)
+        ]
         if not tree:
             if not remaining:
                 return []
@@ -325,6 +385,7 @@ class Router:
         def h(j, i):
             d = math.hypot(j - tjm, i - tim) - rad
             return d * minlc if d > 0 else 0.0
+
         openh, gbest, parent = [], {}, {}
         cnt = 0
         for s in sources:
@@ -333,10 +394,19 @@ class Router:
                 continue
             gbest[s] = 0.0
             parent[s] = None
-            openh.append((h(j, i), 0.0, cnt, s, -1)); cnt += 1
+            openh.append((h(j, i), 0.0, cnt, s, -1))
+            cnt += 1
         heapq.heapify(openh)
-        dirs = ((0, 1, 1.0), (1, 0, 1.0), (0, -1, 1.0), (-1, 0, 1.0),
-                (1, 1, 1.41421), (1, -1, 1.41421), (-1, 1, 1.41421), (-1, -1, 1.41421))
+        dirs = (
+            (0, 1, 1.0),
+            (1, 0, 1.0),
+            (0, -1, 1.0),
+            (-1, 0, 1.0),
+            (1, 1, 1.41421),
+            (1, -1, 1.41421),
+            (-1, 1, 1.41421),
+            (-1, -1, 1.41421),
+        )
         expanded = 0
         vc = self.via_cost
         while openh:
@@ -367,7 +437,8 @@ class Router:
                 if c2 < gbest.get(n, 1e18) - 1e-9:
                     gbest[n] = c2
                     parent[n] = s
-                    heapq.heappush(openh, (c2 + h(j2, i2), c2, cnt, n, di)); cnt += 1
+                    heapq.heappush(openh, (c2 + h(j2, i2), c2, cnt, n, di))
+                    cnt += 1
             if vok is not None and vok[j, i]:
                 for l2 in range(L):
                     if l2 == li or not allowed[l2][j, i]:
@@ -377,7 +448,8 @@ class Router:
                     if c2 < gbest.get(n, 1e18) - 1e-9:
                         gbest[n] = c2
                         parent[n] = s
-                        heapq.heappush(openh, (c2 + h(j, i), c2, cnt, n, -1)); cnt += 1
+                        heapq.heappush(openh, (c2 + h(j, i), c2, cnt, n, -1))
+                        cnt += 1
         return None
 
     def _commit(self, net, path, w, allowed):
@@ -397,7 +469,8 @@ class Router:
             pts = [run[0]]
             for k in range(1, len(run) - 1):
                 p0, p1, p2 = pts[-1], run[k], run[k + 1]
-                d1 = (p1[1] - p0[1], p1[2] - p0[2]); d2 = (p2[1] - p1[1], p2[2] - p1[2])
+                d1 = (p1[1] - p0[1], p1[2] - p0[2])
+                d2 = (p2[1] - p1[1], p2[2] - p1[2])
                 if d1[0] * d2[1] - d1[1] * d2[0] != 0:
                     pts.append(p1)
             pts.append(run[-1])
@@ -412,7 +485,8 @@ class Router:
                 if a == c:
                     continue
                 t = pcbnew.PCB_TRACK(b)
-                t.SetStart(V(*a)); t.SetEnd(V(*c))
+                t.SetStart(V(*a))
+                t.SetEnd(V(*c))
                 t.SetWidth(int(round(w * MM)))
                 t.SetLayer(self.layers[li])
                 t.SetNet(self.B.net(net))
@@ -440,9 +514,10 @@ def add_zone_copper(R, net, li, pts):
 def fanout(R, net, pad, width, li=0, max_cells=4000, min_dist=0.0):
     """Connect an SMD pad to a plane by a short track on layer `li` and a via. Returns True on success."""
     from collections import deque
+
     owner = R.nid(net)
     A = (R.halo[width][li] == -1) | (R.halo[width][li] == owner)
-    HV = R.halo['via']
+    HV = R.halo["via"]
     vok = np.ones((R.ny, R.nx), dtype=bool)
     for l in range(R.L):
         vok &= (HV[l] == -1) | (HV[l] == owner)
@@ -453,7 +528,7 @@ def fanout(R, net, pad, width, li=0, max_cells=4000, min_dist=0.0):
     pad.TransformShapeToPolygon(poly, lay, 0, int(0.005 * MM), pcbnew.ERROR_INSIDE)
     chains = [_chain(poly.Outline(i)) for i in range(poly.OutlineCount())]
     start = []
-    for (j0, j1, i0, i1, m) in R.poly_mask(chains):
+    for j0, j1, i0, i1, m in R.poly_mask(chains):
         js, is_ = np.nonzero(m & A[j0:j1, i0:i1])
         start += [(int(j0 + j), int(i0 + i)) for j, i in zip(js, is_)]
     if not start:
@@ -475,7 +550,16 @@ def fanout(R, net, pad, width, li=0, max_cells=4000, min_dist=0.0):
             R._commit(net, path, width, None)
             R.add_via(net, R.xy(path[-1][1], path[-1][2]))
             return True
-        for dj, di in ((0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+        for dj, di in (
+            (0, 1),
+            (1, 0),
+            (0, -1),
+            (-1, 0),
+            (1, 1),
+            (1, -1),
+            (-1, 1),
+            (-1, -1),
+        ):
             n2 = (j + dj, i + di)
             if 0 <= n2[0] < R.ny and 0 <= n2[1] < R.nx and n2 not in prev and A[n2]:
                 if dj and di and not (A[j + dj, i] and A[j, i + di]):
@@ -493,7 +577,7 @@ def connect_xy(R, net, a, b, width, li=0, radius=0.35, max_expand=3_000_000):
 
     def cells(pt):
         out = set()
-        for (j0, j1, i0, i1, m) in R.seg_mask(pt, pt, radius):
+        for j0, j1, i0, i1, m in R.seg_mask(pt, pt, radius):
             js, is_ = np.nonzero(m)
             for j, i in zip(js, is_):
                 jj, ii = int(j0 + j), int(i0 + i)
@@ -505,6 +589,7 @@ def connect_xy(R, net, a, b, width, li=0, radius=0.35, max_expand=3_000_000):
             allowed[li][j, i] = True
             out.add((li, j, i))
         return out
+
     src, dst = cells(a), cells(b)
     if src & dst:
         return True
