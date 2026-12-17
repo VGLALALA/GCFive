@@ -80,6 +80,29 @@ data/                  Sample images and spin results
 sdk/                   HuaTeng Vision SDK binaries
 ```
 
+### Rust rewrite and two-camera hardware (work in progress)
+
+```
+rust/trajectory/        Rust ball-flight model: drag, Magnus lift, spin decay, wind,
+                        humid-air density, bounce and roll; CLI, validation and a
+                        comparison against the FlightScope trajectory optimizer
+hardware/
+  PCB_DESIGN_REQUIREMENTS.md  Requirements for the LED ring and controller boards
+  README.md             KiCad projects: generation, checks, human-review list
+  led_ring/             850 nm strobe ring, aluminium PCB (KiCad 10 + fab outputs)
+  controller/           Pico 2 strobe/trigger controller, 4-layer PCB (KiCad 10 + fab outputs)
+  tools/kigen/          Python generator library (runs on KiCad's bundled Python)
+  enclosure/            Four parametric 3D-printable housings (Node + manifold-3d), each
+                        with STL parts, previews and plate templates:
+                        tower/ (v1), lamp/ (desk-lamp style), box/ (flat box), upright/
+docs/
+  reports/              Research report on camera launch monitors and the shopping list (Chinese)
+  research/             Research notes behind the report (Chinese)
+```
+
+Generated PCB and enclosure files have not been reviewed by a person and have not
+been built; read `hardware/README.md` and `hardware/enclosure/README.md` before ordering.
+
 ## License
 
 This project is released under the MIT License. See `LICENSE` for the full text.

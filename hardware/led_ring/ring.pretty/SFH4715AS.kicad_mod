@@ -1,0 +1,175 @@
+(footprint "SFH4715AS"
+	(version 20241229)
+	(generator "kigen")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "ams OSRAM SFH 4715AS A01 OSLON Black Flat 850 nm IRED; pads per datasheet v1.5 p.11 (recommended solder pad). Courtyard = 13 mm secondary-lens keep-out (T3).")
+	(tags "IR LED OSLON Black SFH4715AS")
+	(property "Reference" "REF**"
+		(at 0 -3 0)
+		(layer "F.SilkS")
+		(uuid "a219936a-6458-5220-87af-7083caa2f0d6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SFH4715AS"
+		(at 0 3.2 0)
+		(layer "F.Fab")
+		(uuid "b6a31a80-da30-5302-8287-b0f3d62a648e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f49cde67-b14d-5b64-9a53-7ae79315a945")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "ams OSRAM SFH 4715AS A01 OSLON Black Flat 850 nm IRED; pads per datasheet v1.5 p.11 (recommended solder pad). Courtyard = 13 mm secondary-lens keep-out (T3)."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bb18849c-58b0-5b77-8738-0d0e6aa80bec")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd rect
+		(at 0 -1.125)
+		(size 2.8 0.55)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_paste_margin -0.075)
+		(uuid "3fb3d25f-2d65-5ed9-95e7-2be521a897ce")
+	)
+	(pad "2" smd rect
+		(at 0 0)
+		(size 2.8 1)
+		(layers "F.Cu" "F.Mask")
+		(uuid "7e0024f3-e1ff-5a3a-9555-9be672075678")
+	)
+	(pad "2" smd rect
+		(at 0 1.125)
+		(size 2.8 0.55)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_paste_margin -0.075)
+		(uuid "cbee0797-6da4-54a5-9266-3fdfedd10b87")
+	)
+	(pad "" smd rect
+		(at -0.725 0)
+		(size 1.15 0.9)
+		(layers "F.Paste")
+		(uuid "081cc903-2114-52df-a591-2a6b74484e1c")
+	)
+	(pad "" smd rect
+		(at 0.725 0)
+		(size 1.15 0.9)
+		(layers "F.Paste")
+		(uuid "abb1babd-ed4a-50c9-aef1-f8b881d392e1")
+	)
+	(fp_rect
+		(start -1.875 -1.875)
+		(end 1.875 1.875)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "7de48b9b-e5be-507c-9fbf-7776a7963498")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 1.38 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "5ff99a53-fe43-5681-bede-7af0405a08fe")
+	)
+	(fp_line
+		(start -1.9 -2.2)
+		(end 1.9 -2.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "864506c2-28d1-5d27-826d-8fcaa1403451")
+	)
+	(fp_text user "K"
+		(at -2.6 -1.7 0)
+		(layer "F.SilkS")
+		(uuid "51efa0ee-f6ff-5a12-bb37-311f1d5c51df")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_circle
+		(center 0 0)
+		(end 6.5 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "9c14208a-439a-517b-bc97-38e8eedaf5a5")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 6.5 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "Dwgs.User")
+		(uuid "e4388721-8c8c-5fc1-a065-9b2ba66bca5c")
+	)
+	(fp_text user "lens D13 (T3)"
+		(at 0 5 0)
+		(layer "Dwgs.User")
+		(uuid "582be417-3ccd-56a8-a9f5-2dabb3e69c84")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/ring.3dshapes/SFH4715AS.wrl"
+	(offset
+		(xyz 0 0 0)
+	)
+	(scale
+		(xyz 1 1 1)
+	)
+	(rotate
+		(xyz 0 0 0)
+	)
+	)
+)

@@ -1,0 +1,34 @@
+{
+  "air_density_kg_m3": 1.1769,
+  "apex_ft": 87.11,
+  "apex_time_s": 3.101,
+  "apex_yd": 29.04,
+  "bounce_count": 6,
+  "carry_downrange_yd": 266.02,
+  "carry_lateral_right_yd": 0.0,
+  "carry_yd": 266.02,
+  "curve_right_yd": 0.0,
+  "flags": [
+    {
+      "extreme_value": 0.05386800784428318,
+      "first_time_s": 0.0,
+      "kind": "spin_ratio_below_range",
+      "message": "spin ratio fell to 0.054 (< 0.074, the lowest launch spin ratio in the reference data; lowest measured coefficient point 0.085): lift is extrapolated, carry is uncertain (low-spin drives differ by up to ~30 yd between models)"
+    }
+  ],
+  "hang_time_s": 6.136,
+  "label": "Driver low spin 167 / 10.9° / 1800 rpm",
+  "landing_angle_deg": 34.79,
+  "landing_speed_mph": 66.33,
+  "landing_spin_rpm": 1423.0,
+  "rest_time_s": 11.577,
+  "roll_yd": 25.27,
+  "station_pressure_hpa": 1013.25,
+  "still_rolling_at_limit": false,
+  "total_downrange_yd": 291.29,
+  "total_lateral_right_yd": 0.0,
+  "total_max_yd": 308.41,
+  "total_min_yd": 280.61,
+  "total_yd": 291.29,
+  "units": "imperial"
+}

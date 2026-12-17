@@ -1,0 +1,9 @@
+# Node toolchains for the enclosure generators (rebuild with npm install)
+node_modules/
+# KiCad per-user state, caches and backups
+*.kicad_prl
+fp-info-cache
+*-backups/
+*.lck
+# generator logs
+**/fab/*.log

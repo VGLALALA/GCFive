@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="131.8866267751732mm" height="120mm" viewBox="0 0 131.8866267751732 120">
+<rect x="0" y="0" width="131.8866267751732" height="120" fill="white"/>
+<polygon points="10.00,10.00 10.00,90.00 121.89,90.00 121.89,53.51 36.09,10.00" fill="none" stroke="black" stroke-width="0.3"/>
+<circle cx="62.07" cy="28.90" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M60.07,28.90 h4 M62.07,26.9 v4" stroke="red" stroke-width="0.15"/><text x="64.57" y="26.9" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="57.82" cy="37.28" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M55.82,37.28 h4 M57.82,35.28 v4" stroke="red" stroke-width="0.15"/><text x="60.32" y="35.28" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="36.14" cy="46.13" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M34.14,46.13 h4 M36.14,44.13 v4" stroke="red" stroke-width="0.15"/><text x="38.64" y="44.13" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="28.00" cy="62.19" r="1.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M26,62.19 h4 M28.00,60.19 v4" stroke="red" stroke-width="0.15"/><text x="30.5" y="60.19" font-size="2.2" fill="red" font-family="sans-serif">M3 tap</text>
+<circle cx="84.89" cy="82.00" r="2.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M82.89,82.00 h4 M84.89,80 v4" stroke="red" stroke-width="0.15"/><text x="87.39" y="80" font-size="2.2" fill="red" font-family="sans-serif">4.5</text>
+<circle cx="87.89" cy="46.00" r="2.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M85.89,46.00 h4 M87.89,44 v4" stroke="red" stroke-width="0.15"/><text x="90.39" y="44" font-size="2.2" fill="red" font-family="sans-serif">4.5</text>
+<circle cx="111.89" cy="67.00" r="2.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M109.89,67.00 h4 M111.89,65 v4" stroke="red" stroke-width="0.15"/><text x="114.39" y="65" font-size="2.2" fill="red" font-family="sans-serif">4.5</text>
+<circle cx="90.89" cy="64.00" r="2.25" fill="none" stroke="red" stroke-width="0.25"/><path d="M88.89,64.00 h4 M90.89,62 v4" stroke="red" stroke-width="0.15"/><text x="93.39" y="62" font-size="2.2" fill="red" font-family="sans-serif">4.5</text>
+<text x="10" y="114" font-size="4" font-family="sans-serif">cam1 plate, 6 mm Al, 1:1 (print at 100%). Outline 111.9 x 80.0 mm. Red = holes (see README).</text>
+</svg>

@@ -34,3 +34,8 @@ __pycache__/
 
 .Camera/
 
+
+# Keep renders and previews for the Rust rewrite, hardware and docs
+!hardware/**/*.png
+!rust/**/*.png
+!docs/**/*.png
