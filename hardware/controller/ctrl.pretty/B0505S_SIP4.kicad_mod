@@ -1,0 +1,128 @@
+(footprint "B0505S_SIP4"
+	(version 20241229)
+	(generator "kigen")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "SIP-4 isolated DC/DC (B0505S-1WR3 class), body 11.6 x 6.0 mm, pitch 2.54 mm. VERIFY body offset against the chosen vendor drawing.")
+	(tags "DCDC SIP4")
+	(property "Reference" "REF**"
+		(at 0 -3.2 0)
+		(layer "F.SilkS")
+		(uuid "2fa813e7-e5f3-531e-9d78-67971388cb70")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "B0505S_SIP4"
+		(at 0 5.2 0)
+		(layer "F.Fab")
+		(uuid "cfc9dc6c-6f6f-53d3-82b2-7342ba6fdd37")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f49cde67-b14d-5b64-9a53-7ae79315a945")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "SIP-4 isolated DC/DC (B0505S-1WR3 class), body 11.6 x 6.0 mm, pitch 2.54 mm. VERIFY body offset against the chosen vendor drawing."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3337125a-55b4-5956-8862-539d0f495878")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "7eb88112-cca9-5bb2-b618-67a750a03111")
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "19390fce-7fd5-5578-bf36-2c01d561cb26")
+	)
+	(pad "3" thru_hole circle
+		(at 5.08 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "9d75c946-ad11-562b-9904-c0bdbfde0be6")
+	)
+	(pad "4" thru_hole circle
+		(at 7.62 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "9e0f615a-0b40-5309-b51c-8768e98d80ba")
+	)
+	(fp_rect
+		(start -2 -2)
+		(end 9.62 4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "165d6da2-56c1-5f1b-93d9-7694caf4ab26")
+	)
+	(fp_rect
+		(start -2.12 -2.12)
+		(end 9.74 4.12)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "857634dc-8ffb-5291-8746-2a2b17fb27ce")
+	)
+	(fp_rect
+		(start -2.4 -2.4)
+		(end 10.02 4.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "fe43541d-5db2-544f-b0d1-89b71a099272")
+	)
+	(fp_text user "ISO"
+		(at 3.81 2.4 0)
+		(layer "F.SilkS")
+		(uuid "19036714-4c8c-578f-b928-830a8d54581d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

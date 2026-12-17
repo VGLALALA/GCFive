@@ -1,0 +1,10 @@
+{
+  "shots": [
+    {"label": "Driver 167 mph / 10.9° / 2686 rpm", "units": "imperial", "ball_speed": 167, "vla": 10.9, "hla": 0, "total_spin": 2686, "spin_axis": 0, "temperature": 77, "humidity_pct": 50},
+    {"label": "Driver low spin 167 / 10.9° / 1800 rpm", "units": "imperial", "ball_speed": 167, "vla": 10.9, "hla": 0, "total_spin": 1800, "spin_axis": 0, "temperature": 77, "humidity_pct": 50},
+    {"label": "3-wood 158 / 9.2° / 3655 rpm", "units": "imperial", "ball_speed": 158, "vla": 9.2, "hla": 0, "total_spin": 3655, "spin_axis": 0, "temperature": 77, "humidity_pct": 50},
+    {"label": "5-iron 132 / 12.1° / 5361 rpm", "units": "imperial", "ball_speed": 132, "vla": 12.1, "hla": 0, "total_spin": 5361, "spin_axis": 0, "temperature": 77, "humidity_pct": 50},
+    {"label": "7-iron 120 / 16.3° / 7097 rpm", "units": "imperial", "ball_speed": 120, "vla": 16.3, "hla": 0, "total_spin": 7097, "spin_axis": 0, "temperature": 77, "humidity_pct": 50},
+    {"label": "PW 102 / 24.2° / 9304 rpm", "units": "imperial", "ball_speed": 102, "vla": 24.2, "hla": 0, "total_spin": 9304, "spin_axis": 0, "temperature": 77, "humidity_pct": 50}
+  ]
+}

@@ -1,0 +1,359 @@
+{
+ "cam1": {
+  "bbox": [
+   111.9,
+   80
+  ],
+  "outline": [
+   [
+    [
+     0,
+     80
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     111.9,
+     0
+    ],
+    [
+     111.9,
+     36.5
+    ],
+    [
+     26.1,
+     80
+    ]
+   ]
+  ],
+  "holes": [
+   {
+    "x": 52.1,
+    "y": 61.1,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 5.1
+   },
+   {
+    "x": 47.8,
+    "y": 52.7,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 14.5
+   },
+   {
+    "x": 26.1,
+    "y": 43.9,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 26.1
+   },
+   {
+    "x": 18,
+    "y": 27.8,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 18
+   },
+   {
+    "x": 74.9,
+    "y": 8,
+    "d": 4.5,
+    "what": "M4 bench joint (clearance)",
+    "edgeDist": 8
+   },
+   {
+    "x": 77.9,
+    "y": 44,
+    "d": 4.5,
+    "what": "M4 bench joint (clearance)",
+    "edgeDist": 8.7
+   },
+   {
+    "x": 101.9,
+    "y": 23,
+    "d": 4.5,
+    "what": "M4 bench joint (clearance)",
+    "edgeDist": 10
+   },
+   {
+    "x": 80.9,
+    "y": 26,
+    "d": 4.5,
+    "what": "M4 bench joint (clearance)",
+    "edgeDist": 23.4
+   }
+  ]
+ },
+ "cam2": {
+  "bbox": [
+   99.5,
+   71.8
+  ],
+  "outline": [
+   [
+    [
+     0,
+     38.6
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     99.5,
+     0
+    ],
+    [
+     99.5,
+     71.8
+    ]
+   ]
+  ],
+  "holes": [
+   {
+    "x": 78.5,
+    "y": 59.4,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 5.1
+   },
+   {
+    "x": 81.5,
+    "y": 50.5,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 14.5
+   },
+   {
+    "x": 72.2,
+    "y": 28.7,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 27.3
+   },
+   {
+    "x": 77.9,
+    "y": 11.7,
+    "d": 2.5,
+    "what": "M3 tapped (ring carrier / camera bracket)",
+    "edgeDist": 11.7
+   },
+   {
+    "x": 8,
+    "y": 8,
+    "d": 4.5,
+    "what": "M4 bench joint (clearance)",
+    "edgeDist": 8
+   },
+   {
+    "x": 35,
+    "y": 41,
+    "d": 4.5,
+    "what": "M4 bench joint (clearance)",
+    "edgeDist": 8.8
+   },
+   {
+    "x": 35,
+    "y": 11,
+    "d": 4.5,
+    "what": "M4 bench joint (clearance)",
+    "edgeDist": 11
+   },
+   {
+    "x": 11,
+    "y": 32,
+    "d": 4.5,
+    "what": "M4 bench joint (clearance)",
+    "edgeDist": 9.7
+   }
+  ]
+ },
+ "spine": {
+  "bbox": [
+   300,
+   80
+  ],
+  "outline": [
+   [
+    [
+     0,
+     59.3
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     300,
+     0
+    ],
+    [
+     300,
+     53.6
+    ],
+    [
+     254.1,
+     38.3
+    ],
+    [
+     240.2,
+     80
+    ],
+    [
+     89.3,
+     80
+    ],
+    [
+     78.8,
+     53.6
+    ],
+    [
+     74.3,
+     55.5
+    ],
+    [
+     60.6,
+     28.6
+    ]
+   ]
+  ],
+  "holes": [
+   {
+    "x": 8,
+    "y": 8,
+    "d": 3.3,
+    "what": "M4 bench joint (tapped)",
+    "edgeDist": 8
+   },
+   {
+    "x": 11,
+    "y": 44,
+    "d": 3.3,
+    "what": "M4 bench joint (tapped)",
+    "edgeDist": 8.7
+   },
+   {
+    "x": 35,
+    "y": 23,
+    "d": 3.3,
+    "what": "M4 bench joint (tapped)",
+    "edgeDist": 16.6
+   },
+   {
+    "x": 14,
+    "y": 26,
+    "d": 3.3,
+    "what": "M4 bench joint (tapped)",
+    "edgeDist": 14
+   },
+   {
+    "x": 263,
+    "y": 8,
+    "d": 3.3,
+    "what": "M4 bench joint (tapped)",
+    "edgeDist": 8
+   },
+   {
+    "x": 290,
+    "y": 41,
+    "d": 3.3,
+    "what": "M4 bench joint (tapped)",
+    "edgeDist": 8.8
+   },
+   {
+    "x": 290,
+    "y": 11,
+    "d": 3.3,
+    "what": "M4 bench joint (tapped)",
+    "edgeDist": 10
+   },
+   {
+    "x": 266,
+    "y": 32,
+    "d": 3.3,
+    "what": "M4 bench joint (tapped)",
+    "edgeDist": 9.7
+   },
+   {
+    "x": 21.6,
+    "y": 39.5,
+    "d": 3.3,
+    "what": "M4 tapped (shell anchor)",
+    "edgeDist": 7.9
+   },
+   {
+    "x": 108.6,
+    "y": 17.5,
+    "d": 3.3,
+    "what": "M4 tapped (shell anchor)",
+    "edgeDist": 17.5
+   },
+   {
+    "x": 188.6,
+    "y": 57.5,
+    "d": 3.3,
+    "what": "M4 tapped (shell anchor)",
+    "edgeDist": 22.5
+   },
+   {
+    "x": 276.4,
+    "y": 36.7,
+    "d": 3.3,
+    "what": "M4 tapped (shell anchor)",
+    "edgeDist": 8.6
+   },
+   {
+    "x": 64,
+    "y": 12,
+    "d": 4,
+    "what": "cable tie",
+    "edgeDist": 12
+   },
+   {
+    "x": 76,
+    "y": 12,
+    "d": 4,
+    "what": "cable tie",
+    "edgeDist": 12
+   },
+   {
+    "x": 126,
+    "y": 12,
+    "d": 4,
+    "what": "cable tie",
+    "edgeDist": 12
+   },
+   {
+    "x": 164,
+    "y": 12,
+    "d": 4,
+    "what": "cable tie",
+    "edgeDist": 12
+   },
+   {
+    "x": 176,
+    "y": 12,
+    "d": 4,
+    "what": "cable tie",
+    "edgeDist": 12
+   },
+   {
+    "x": 214,
+    "y": 12,
+    "d": 4,
+    "what": "cable tie",
+    "edgeDist": 12
+   },
+   {
+    "x": 226,
+    "y": 12,
+    "d": 4,
+    "what": "cable tie",
+    "edgeDist": 12
+   }
+  ]
+ }
+}
