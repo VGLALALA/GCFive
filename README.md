@@ -86,6 +86,10 @@ sdk/                   HuaTeng Vision SDK binaries
 rust/trajectory/        Rust ball-flight model: drag, Magnus lift, spin decay, wind,
                         humid-air density, bounce and roll; CLI, validation and a
                         comparison against the FlightScope trajectory optimizer
+rust/spin/              Markerless ball spin, axis, speed and launch from timed ball images,
+                        one or two cameras (checked on rendered images, not yet on
+                        real shots of known spin)
+rust/range/             3D driving range (Bevy) that plays shots from the flight model
 hardware/
   PCB_DESIGN_REQUIREMENTS.md  Requirements for the LED ring and controller boards
   README.md             KiCad projects: generation, checks, human-review list

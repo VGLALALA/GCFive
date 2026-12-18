@@ -1,0 +1,25 @@
+[package]
+name = "golf-range"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "3D driving range that plays back simulated golf shots"
+publish = false
+
+[[bin]]
+name = "golf-range"
+path = "src/main.rs"
+
+[dependencies]
+golf-trajectory = { path = "../trajectory" }
+bevy = { version = "0.18", features = ["free_camera"] }
+bevy_egui = "0.39"
+ab_glyph = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
