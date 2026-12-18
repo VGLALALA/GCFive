@@ -90,6 +90,9 @@ rust/spin/              Markerless ball spin, axis, speed and launch from timed 
                         one or two cameras (checked on rendered images, not yet on
                         real shots of known spin)
 rust/range/             3D driving range (Bevy) that plays shots from the flight model
+simulator/ue5/          Unreal Engine 5.9 driving range on the Rust flight model: data tiles,
+                        shot history, replay cameras and a closest-to-the-pin game.
+                        Plays typed-in or preset shots; not yet connected to the cameras
 hardware/
   PCB_DESIGN_REQUIREMENTS.md  Requirements for the LED ring and controller boards
   README.md             KiCad projects: generation, checks, human-review list
