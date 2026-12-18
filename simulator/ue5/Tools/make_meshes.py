@@ -3,6 +3,7 @@
 Run with any Python 3; output goes to the folder given as the first argument.
 Units are cm. OBJ axes as Unreal imports them are handled in build_assets.py.
 """
+
 import math
 import random
 import sys
@@ -48,24 +49,42 @@ def blades(name, count, size, height, width, lean, seed, round_patch=False):
         w = width * rng.uniform(0.7, 1.2)
         bend = lean * rng.uniform(0.2, 1.3) * h
         base = len(V)
-        for k, (s, taper) in enumerate([(0.0, 1.0), (0.45, 0.85), (0.8, 0.5), (1.0, 0.0)]):
+        for k, (s, taper) in enumerate(
+            [(0.0, 1.0), (0.45, 0.85), (0.8, 0.5), (1.0, 0.0)]
+        ):
             off = bend * s * s
-            cx, cy, z = x + ahead[0] * off, y + ahead[1] * off, h * s * (1 - 0.12 * lean * s)
+            cx, cy, z = (
+                x + ahead[0] * off,
+                y + ahead[1] * off,
+                h * s * (1 - 0.12 * lean * s),
+            )
             # Normals lean strongly upwards so that a lawn is lit as a surface, not as cards.
             n = (ahead[0] * -0.35, ahead[1] * -0.35, 0.93)
             sides = (-1, 1) if taper > 0 else (0,)
             for q in sides:
-                V.append((cx + side[0] * w / 2 * taper * q, cy + side[1] * w / 2 * taper * q, z))
+                V.append(
+                    (
+                        cx + side[0] * w / 2 * taper * q,
+                        cy + side[1] * w / 2 * taper * q,
+                        z,
+                    )
+                )
                 T.append((0.5 + 0.4 * q, 0.02 + 0.96 * s))
                 N.append(n)
         b = base
-        F += [(b, b + 1, b + 3), (b, b + 3, b + 2), (b + 2, b + 3, b + 5), (b + 2, b + 5, b + 4), (b + 4, b + 5, b + 6)]
+        F += [
+            (b, b + 1, b + 3),
+            (b, b + 3, b + 2),
+            (b + 2, b + 3, b + 5),
+            (b + 2, b + 5, b + 4),
+            (b + 4, b + 5, b + 6),
+        ]
     write(name, V, T, F, N)
 
 
 def golf_ball(radius=2.1335, dimples=336):
     """Sphere with dimples on a Fibonacci pattern."""
-    phi = (1 + 5 ** 0.5) / 2
+    phi = (1 + 5**0.5) / 2
     verts = []
     for s1 in (-1, 1):
         for s2 in (-phi, phi):
@@ -78,12 +97,22 @@ def golf_ball(radius=2.1335, dimples=336):
                 e = [math.dist(verts[i], verts[j]) for i, j in ((a, b), (b, c), (a, c))]
                 if max(e) < 1.06:
                     va, vb, vc = verts[a], verts[b], verts[c]
-                    cr = ((vb[1]-va[1])*(vc[2]-va[2])-(vb[2]-va[2])*(vc[1]-va[1]),
-                          (vb[2]-va[2])*(vc[0]-va[0])-(vb[0]-va[0])*(vc[2]-va[2]),
-                          (vb[0]-va[0])*(vc[1]-va[1])-(vb[1]-va[1])*(vc[0]-va[0]))
-                    faces.append((a, b, c) if sum(p * q for p, q in zip(cr, va)) > 0 else (a, c, b))
+                    cr = (
+                        (vb[1] - va[1]) * (vc[2] - va[2])
+                        - (vb[2] - va[2]) * (vc[1] - va[1]),
+                        (vb[2] - va[2]) * (vc[0] - va[0])
+                        - (vb[0] - va[0]) * (vc[2] - va[2]),
+                        (vb[0] - va[0]) * (vc[1] - va[1])
+                        - (vb[1] - va[1]) * (vc[0] - va[0]),
+                    )
+                    faces.append(
+                        (a, b, c)
+                        if sum(p * q for p, q in zip(cr, va)) > 0
+                        else (a, c, b)
+                    )
     for _ in range(6):
         mid, out = {}, []
+
         def m(i, j):
             k = (min(i, j), max(i, j))
             if k not in mid:
@@ -92,11 +121,12 @@ def golf_ball(radius=2.1335, dimples=336):
                 verts.append(tuple(x / l for x in p))
                 mid[k] = len(verts) - 1
             return mid[k]
+
         for a, b, c in faces:
             ab, bc, ca = m(a, b), m(b, c), m(c, a)
             out += [(a, ab, ca), (b, bc, ab), (c, ca, bc), (ab, bc, ca)]
         faces = out
-    g = math.pi * (3 - 5 ** 0.5)
+    g = math.pi * (3 - 5**0.5)
     centres = []
     for i in range(dimples):
         z = 1 - 2 * (i + 0.5) / dimples
@@ -105,7 +135,10 @@ def golf_ball(radius=2.1335, dimples=336):
     cell = {}
     for c in centres:
         cell.setdefault(tuple(int(math.floor(x * 5)) for x in c), []).append(c)
-    size, depth = 0.085, 0.0085  # angular radius, depth as a fraction of the ball radius
+    size, depth = (
+        0.085,
+        0.0085,
+    )  # angular radius, depth as a fraction of the ball radius
     V, N, T = [], [], []
     for v in verts:
         key = tuple(int(math.floor(x * 5)) for x in v)
@@ -140,7 +173,13 @@ def flag():
     for j in range(m + 1):
         for i in range(n + 1):
             u, v = i / n, j / m
-            V.append((u * 50 * 0.94, math.sin(u * 8 + v * 1.2) * 4.5 * u, (v - 1) * 35 - u * u * 5))
+            V.append(
+                (
+                    u * 50 * 0.94,
+                    math.sin(u * 8 + v * 1.2) * 4.5 * u,
+                    (v - 1) * 35 - u * u * 5,
+                )
+            )
             T.append((u, v))
     for j in range(m):
         for i in range(n):

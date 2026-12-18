@@ -2,8 +2,10 @@
 
 UnrealEditor-Cmd GCFive.uproject -run=pythonscript -script="Tools/build_assets.py <obj folder> <Poly Haven folder>"
 """
+
 import json
 import sys
+
 import unreal
 
 OBJ = sys.argv[1]
@@ -56,7 +58,9 @@ struct Turf
 Turf T;
 """
 
-GROUND = COMMON + r"""
+GROUND = (
+    COMMON
+    + r"""
 float2 p = WP.xy / 100.0;
 float g = A.x, s = A.y, f = B.x, w = B.y;   // signed distances in m, positive inside
 float ragged = (T.noise(p * 5.0) - 0.5) * 0.22 + (T.noise(p * 23.0) - 0.5) * 0.10;
@@ -111,8 +115,11 @@ float2 bump = lerp(float2(0, 0), woodN.xy, under * (1 - wood)) + SandN.xy * sand
 N = normalize(float3(-slope * near * (1 - under) * (1 - merged) + bump, 1));
 return c;
 """
+)
 
-GRASS = COMMON + r"""
+GRASS = (
+    COMMON
+    + r"""
 float2 p = WP.xy / 100.0;
 float3 c = Kind < 0.5 ? T.fairway(p) : Kind < 1.5 ? T.rough(p) : Kind < 2.5 ? T.green(p) : T.wild(p);
 // The scan gives the detail and its own green, the place on the range gives the shade.
@@ -132,6 +139,7 @@ c *= lerp(1.0, 0.60, smoothstep(1500.0, 9000.0, Dist) * saturate(1.15 - abs(View
 Sub = c * float3(1.10, 1.15, 0.50) * 0.7;
 return c;
 """
+)
 
 
 def material(name, **props):
@@ -184,38 +192,83 @@ def finish(m):
 P = unreal.MaterialProperty
 WORLD = unreal.MaterialExpressionWorldPosition
 
+
 def texture(file, name, normal=False, linear=False):
     t = unreal.AssetImportTask()
-    for k, v in dict(filename=file, destination_path=ROOT, destination_name=name, automated=True, replace_existing=True, save=False).items():
+    for k, v in dict(
+        filename=file,
+        destination_path=ROOT,
+        destination_name=name,
+        automated=True,
+        replace_existing=True,
+        save=False,
+    ).items():
         t.set_editor_property(k, v)
     TOOLS.import_asset_tasks([t])
     x = EA.load_asset(f"{ROOT}/{name}")
     x.set_editor_property("virtual_texture_streaming", False)
     if normal or linear:
         x.set_editor_property("srgb", False)
-        x.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP if normal else unreal.TextureCompressionSettings.TC_DEFAULT)
+        x.set_editor_property(
+            "compression_settings",
+            (
+                unreal.TextureCompressionSettings.TC_NORMALMAP
+                if normal
+                else unreal.TextureCompressionSettings.TC_DEFAULT
+            ),
+        )
     EA.save_loaded_asset(x)
     return x
 
 
 SCAN = json.load(open(f"{OBJ}/scan.json"))
 PH = sys.argv[2]
-GROUND_TEX = {(a, part): texture(f"{PH}/{a}/{part}.jpg", f"T_{a}_{part}", normal=part == "nor_dx", linear=part == "Rough")
-              for a in ("dense_sand", "forest_floor") for part in ("Diffuse", "nor_dx", "Rough")}
+GROUND_TEX = {
+    (a, part): texture(
+        f"{PH}/{a}/{part}.jpg",
+        f"T_{a}_{part}",
+        normal=part == "nor_dx",
+        linear=part == "Rough",
+    )
+    for a in ("dense_sand", "forest_floor")
+    for part in ("Diffuse", "nor_dx", "Rough")
+}
 
 m = material("M_Ground")
 wp = node(m, WORLD, -900, 0)
 uv1 = node(m, unreal.MaterialExpressionTextureCoordinate, -900, 150, coordinate_index=1)
 uv2 = node(m, unreal.MaterialExpressionTextureCoordinate, -900, 300, coordinate_index=2)
 dist = node(m, unreal.MaterialExpressionPixelDepth, -900, 450)
+
+
 def ground_scan(asset, size, turn=0.0):
     """Colour, normal and roughness of a scan laid on the ground, size in metres."""
-    at = custom(m, f"float2 p = WP.xy / {size * 100:.1f}; float a = {turn}; return float2(p.x * cos(a) - p.y * sin(a), p.x * sin(a) + p.y * cos(a));", {"WP": (wp, "")}, kind=unreal.CustomMaterialOutputType.CMOT_FLOAT2)
+    at = custom(
+        m,
+        f"float2 p = WP.xy / {size * 100:.1f}; float a = {turn}; return float2(p.x * cos(a) - p.y * sin(a), p.x * sin(a) + p.y * cos(a));",
+        {"WP": (wp, "")},
+        kind=unreal.CustomMaterialOutputType.CMOT_FLOAT2,
+    )
     out = []
-    for part, sampler in (("Diffuse", "COLOR"), ("nor_dx", "NORMAL"), ("Rough", "LINEAR_COLOR")):
-        s = node(m, unreal.MaterialExpressionTextureSample, -700, 600, texture=GROUND_TEX[asset, part])
-        s.set_editor_property("sampler_type", getattr(unreal.MaterialSamplerType, "SAMPLERTYPE_" + sampler))
-        assert ML.connect_material_expressions(at, "", s, "UVs") or ML.connect_material_expressions(at, "", s, "Coordinates")
+    for part, sampler in (
+        ("Diffuse", "COLOR"),
+        ("nor_dx", "NORMAL"),
+        ("Rough", "LINEAR_COLOR"),
+    ):
+        s = node(
+            m,
+            unreal.MaterialExpressionTextureSample,
+            -700,
+            600,
+            texture=GROUND_TEX[asset, part],
+        )
+        s.set_editor_property(
+            "sampler_type",
+            getattr(unreal.MaterialSamplerType, "SAMPLERTYPE_" + sampler),
+        )
+        assert ML.connect_material_expressions(
+            at, "", s, "UVs"
+        ) or ML.connect_material_expressions(at, "", s, "Coordinates")
         out.append((s, "RGB" if part != "Rough" else "R"))
     return out
 
@@ -223,9 +276,33 @@ def ground_scan(asset, size, turn=0.0):
 sand_c, sand_n, sand_r = ground_scan("dense_sand", 1.8)
 wood_c, wood_n, _ = ground_scan("forest_floor", 2.14)
 wood_c2, wood_n2, _ = ground_scan("forest_floor", 2.9, 0.9)
-sand_mean = node(m, unreal.MaterialExpressionConstant3Vector, -900, 900, constant=unreal.LinearColor(*SCAN["sand"], 1))
-c = custom(m, GROUND, {"View": (node(m, unreal.MaterialExpressionCameraVectorWS, -900, 1000), ""), "WP": (wp, ""), "A": (uv1, ""), "B": (uv2, ""), "Dist": (dist, ""), "SandC": sand_c, "SandN": sand_n, "SandR": sand_r,
-                       "SandMean": (sand_mean, ""), "WoodC": wood_c, "WoodN": wood_n, "WoodC2": wood_c2, "WoodN2": wood_n2}, [("Rough", FLOAT1), ("N", FLOAT3)])
+sand_mean = node(
+    m,
+    unreal.MaterialExpressionConstant3Vector,
+    -900,
+    900,
+    constant=unreal.LinearColor(*SCAN["sand"], 1),
+)
+c = custom(
+    m,
+    GROUND,
+    {
+        "View": (node(m, unreal.MaterialExpressionCameraVectorWS, -900, 1000), ""),
+        "WP": (wp, ""),
+        "A": (uv1, ""),
+        "B": (uv2, ""),
+        "Dist": (dist, ""),
+        "SandC": sand_c,
+        "SandN": sand_n,
+        "SandR": sand_r,
+        "SandMean": (sand_mean, ""),
+        "WoodC": wood_c,
+        "WoodN": wood_n,
+        "WoodC2": wood_c2,
+        "WoodN2": wood_n2,
+    },
+    [("Rough", FLOAT1), ("N", FLOAT3)],
+)
 link(c, "", P.MP_BASE_COLOR)
 link(c, "Rough", P.MP_ROUGHNESS)
 link(c, "N", P.MP_NORMAL)
@@ -233,52 +310,121 @@ spec = node(m, unreal.MaterialExpressionConstant, -300, 500, r=0.18)
 link(spec, "", P.MP_SPECULAR)
 finish(m)
 
+
 def grass(name, tex, mean, mask=None):
     """mask: None for solid blades, "black" for a scan on black, or an alpha texture."""
-    props = dict(shading_model=unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE, two_sided=True, tangent_space_normal=False)
+    props = dict(
+        shading_model=unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE,
+        two_sided=True,
+        tangent_space_normal=False,
+    )
     if mask:
         props["blend_mode"] = unreal.BlendMode.BLEND_MASKED
     m = material(name, **props)
     ML.set_material_usage(m, unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES)
     ML.set_material_usage(m, unreal.MaterialUsage.MATUSAGE_NANITE)
     wp = node(m, WORLD, -900, 0)
-    kind = node(m, unreal.MaterialExpressionPerInstanceCustomData, -900, 300, data_index=0)
-    up = node(m, unreal.MaterialExpressionComponentMask, -700, 450, r=False, g=False, b=True, a=False)
+    kind = node(
+        m, unreal.MaterialExpressionPerInstanceCustomData, -900, 300, data_index=0
+    )
+    up = node(
+        m,
+        unreal.MaterialExpressionComponentMask,
+        -700,
+        450,
+        r=False,
+        g=False,
+        b=True,
+        a=False,
+    )
     local = node(m, unreal.MaterialExpressionLocalPosition, -900, 450)
     assert ML.connect_material_expressions(local, "", up, "")
     scan = node(m, unreal.MaterialExpressionTextureSample, -900, 600, texture=tex)
-    avg = node(m, unreal.MaterialExpressionConstant3Vector, -900, 850, constant=unreal.LinearColor(*mean, 1))
-    c = custom(m, GRASS, {"WP": (wp, ""), "Kind": (kind, ""), "Z": (up, ""), "Scan": (scan, "RGB"), "Mean": (avg, ""), "Dist": (node(m, unreal.MaterialExpressionPixelDepth, -900, 1000), ""), "View": (node(m, unreal.MaterialExpressionCameraVectorWS, -900, 1100), ""),
-                           "VN": (node(m, unreal.MaterialExpressionVertexNormalWS, -900, 1200), "")},
-               [("Sub", FLOAT3), ("N", FLOAT3), ("Rough", FLOAT1), ("Spec", FLOAT1)])
+    avg = node(
+        m,
+        unreal.MaterialExpressionConstant3Vector,
+        -900,
+        850,
+        constant=unreal.LinearColor(*mean, 1),
+    )
+    c = custom(
+        m,
+        GRASS,
+        {
+            "WP": (wp, ""),
+            "Kind": (kind, ""),
+            "Z": (up, ""),
+            "Scan": (scan, "RGB"),
+            "Mean": (avg, ""),
+            "Dist": (node(m, unreal.MaterialExpressionPixelDepth, -900, 1000), ""),
+            "View": (node(m, unreal.MaterialExpressionCameraVectorWS, -900, 1100), ""),
+            "VN": (node(m, unreal.MaterialExpressionVertexNormalWS, -900, 1200), ""),
+        },
+        [("Sub", FLOAT3), ("N", FLOAT3), ("Rough", FLOAT1), ("Spec", FLOAT1)],
+    )
     link(c, "", P.MP_BASE_COLOR)
     link(c, "Sub", P.MP_SUBSURFACE_COLOR)
     link(c, "N", P.MP_NORMAL)
     link(c, "Rough", P.MP_ROUGHNESS)
     link(c, "Spec", P.MP_SPECULAR)
     if mask == "black":
-        o = custom(m, "return smoothstep(0.004, 0.02, max(C.r, C.g));", {"C": (scan, "RGB")}, kind=FLOAT1)
+        o = custom(
+            m,
+            "return smoothstep(0.004, 0.02, max(C.r, C.g));",
+            {"C": (scan, "RGB")},
+            kind=FLOAT1,
+        )
         link(o, "", P.MP_OPACITY_MASK)
     elif mask:
         o = node(m, unreal.MaterialExpressionTextureSample, -600, 900, texture=mask)
-        o.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+        o.set_editor_property(
+            "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR
+        )
         link(o, "R", P.MP_OPACITY_MASK)
     finish(m)
 
 
-alpha = texture(f"{PH}/grass_medium_01/textures/alpha_8bit.png", "T_MeadowAlpha", linear=True)
+alpha = texture(
+    f"{PH}/grass_medium_01/textures/alpha_8bit.png", "T_MeadowAlpha", linear=True
+)
 grass("M_Grass", texture(f"{OBJ}/blade.png", "T_Blade"), SCAN["blade"])
-grass("M_GrassBermuda", texture(f"{PH}/grass_bermuda_01/textures/grass_bermuda_01_diff_4k.jpg", "T_Bermuda"), SCAN["bermuda"], "black")
-grass("M_GrassMeadow", texture(f"{PH}/grass_medium_01/textures/grass_medium_01_diff_4k.jpg", "T_Meadow"), SCAN["meadow"], alpha)
+grass(
+    "M_GrassBermuda",
+    texture(
+        f"{PH}/grass_bermuda_01/textures/grass_bermuda_01_diff_4k.jpg", "T_Bermuda"
+    ),
+    SCAN["bermuda"],
+    "black",
+)
+grass(
+    "M_GrassMeadow",
+    texture(f"{PH}/grass_medium_01/textures/grass_medium_01_diff_4k.jpg", "T_Meadow"),
+    SCAN["meadow"],
+    alpha,
+)
 
 
 def painted(name, color, rough, **props):
     m = material(name, **props)
     ML.set_material_usage(m, unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES)
     ML.set_material_usage(m, unreal.MaterialUsage.MATUSAGE_NANITE)
-    p = node(m, unreal.MaterialExpressionVectorParameter, -500, 0, parameter_name="Color", default_value=unreal.LinearColor(*color, 1))
+    p = node(
+        m,
+        unreal.MaterialExpressionVectorParameter,
+        -500,
+        0,
+        parameter_name="Color",
+        default_value=unreal.LinearColor(*color, 1),
+    )
     link(p, "", P.MP_BASE_COLOR)
-    r = node(m, unreal.MaterialExpressionScalarParameter, -500, 200, parameter_name="Roughness", default_value=rough)
+    r = node(
+        m,
+        unreal.MaterialExpressionScalarParameter,
+        -500,
+        200,
+        parameter_name="Roughness",
+        default_value=rough,
+    )
     link(r, "", P.MP_ROUGHNESS)
     return m
 
@@ -288,22 +434,71 @@ finish(painted("M_Cloth", (0.7, 0.02, 0.02), 0.85, two_sided=True))
 
 m = painted("M_Ball", (0.84, 0.84, 0.82), 0.22)
 uv = node(m, unreal.MaterialExpressionTextureCoordinate, -900, 0)
-col = node(m, unreal.MaterialExpressionVectorParameter, -900, 150, parameter_name="Paint", default_value=unreal.LinearColor(0.84, 0.84, 0.82, 1))
-mark = node(m, unreal.MaterialExpressionScalarParameter, -900, 350, parameter_name="Mark", default_value=0.0)
-c = custom(m, "float band = step(abs(UV.y - 0.5), 0.022) * step(0.12, frac(UV.x * 2.0)) ;\nreturn lerp(C, float3(0.01, 0.03, 0.22), band * Mark);", {"UV": (uv, ""), "C": (col, ""), "Mark": (mark, "")})
+col = node(
+    m,
+    unreal.MaterialExpressionVectorParameter,
+    -900,
+    150,
+    parameter_name="Paint",
+    default_value=unreal.LinearColor(0.84, 0.84, 0.82, 1),
+)
+mark = node(
+    m,
+    unreal.MaterialExpressionScalarParameter,
+    -900,
+    350,
+    parameter_name="Mark",
+    default_value=0.0,
+)
+c = custom(
+    m,
+    "float band = step(abs(UV.y - 0.5), 0.022) * step(0.12, frac(UV.x * 2.0)) ;\nreturn lerp(C, float3(0.01, 0.03, 0.22), band * Mark);",
+    {"UV": (uv, ""), "C": (col, ""), "Mark": (mark, "")},
+)
 link(c, "", P.MP_BASE_COLOR)
 finish(m)
 
-m = material("M_Trace", shading_model=unreal.MaterialShadingModel.MSM_UNLIT, two_sided=True, blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT)
-p = node(m, unreal.MaterialExpressionVectorParameter, -700, 0, parameter_name="Color", default_value=unreal.LinearColor(1, 0.12, 0.02, 1))
-g = node(m, unreal.MaterialExpressionScalarParameter, -700, 200, parameter_name="Glow", default_value=12000.0)
+m = material(
+    "M_Trace",
+    shading_model=unreal.MaterialShadingModel.MSM_UNLIT,
+    two_sided=True,
+    blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT,
+)
+p = node(
+    m,
+    unreal.MaterialExpressionVectorParameter,
+    -700,
+    0,
+    parameter_name="Color",
+    default_value=unreal.LinearColor(1, 0.12, 0.02, 1),
+)
+g = node(
+    m,
+    unreal.MaterialExpressionScalarParameter,
+    -700,
+    200,
+    parameter_name="Glow",
+    default_value=12000.0,
+)
 uv = node(m, unreal.MaterialExpressionTextureCoordinate, -700, 350)
-c = custom(m, "float a = 1 - abs(UV.y * 2 - 1);\nOpacity = smoothstep(0.0, 0.5, a) * lerp(0.35, 1.0, UV.x);\nreturn lerp(C, float3(1, 1, 1), smoothstep(0.65, 1.0, a) * 0.22) * Glow;", {"UV": (uv, ""), "C": (p, ""), "Glow": (g, "")}, [("Opacity", FLOAT1)])
+c = custom(
+    m,
+    "float a = 1 - abs(UV.y * 2 - 1);\nOpacity = smoothstep(0.0, 0.5, a) * lerp(0.35, 1.0, UV.x);\nreturn lerp(C, float3(1, 1, 1), smoothstep(0.65, 1.0, a) * 0.22) * Glow;",
+    {"UV": (uv, ""), "C": (p, ""), "Glow": (g, "")},
+    [("Opacity", FLOAT1)],
+)
 link(c, "", P.MP_EMISSIVE_COLOR)
 link(c, "Opacity", P.MP_OPACITY)
 finish(m)
 
-MATERIAL = {**{f"{k}_{s}": "M_Grass" for k in ("turf", "rough") for s in (100, 50, 25)}, "wild_tuft": "M_Grass", "near_turf": "M_GrassBermuda", "near_rough": "M_GrassMeadow", "golf_ball": "M_Ball", "flag": "M_Cloth"}
+MATERIAL = {
+    **{f"{k}_{s}": "M_Grass" for k in ("turf", "rough") for s in (100, 50, 25)},
+    "wild_tuft": "M_Grass",
+    "near_turf": "M_GrassBermuda",
+    "near_rough": "M_GrassMeadow",
+    "golf_ball": "M_Ball",
+    "flag": "M_Cloth",
+}
 for name, mat in MATERIAL.items():
     t = unreal.AssetImportTask()
     t.set_editor_property("filename", f"{OBJ}/{name}.obj")
@@ -314,17 +509,27 @@ for name, mat in MATERIAL.items():
     t.set_editor_property("save", False)
     TOOLS.import_asset_tasks([t])
     paths = [str(p) for p in t.get_editor_property("imported_object_paths")]
-    mesh = next((a for a in map(EA.load_asset, paths) if isinstance(a, unreal.StaticMesh)), None)
+    mesh = next(
+        (a for a in map(EA.load_asset, paths) if isinstance(a, unreal.StaticMesh)), None
+    )
     assert mesh, (name, paths)
     s = mesh.get_editor_property("nanite_settings")
     s.enabled = name != "flag"
     if mat.startswith("M_Grass"):
         try:
-            s.set_editor_property("shape_preservation", unreal.NaniteShapePreservation.PRESERVE_AREA)
+            s.set_editor_property(
+                "shape_preservation", unreal.NaniteShapePreservation.PRESERVE_AREA
+            )
         except Exception as e:
             print("GCF no shape preservation:", e)
     mesh.set_editor_property("nanite_settings", s)
     mesh.set_material(0, EA.load_asset(f"{ROOT}/{mat}"))
     EA.save_loaded_asset(mesh)
     b = mesh.get_bounding_box()
-    print("GCF mesh", mesh.get_path_name(), b.min.to_tuple(), b.max.to_tuple(), mesh.get_num_triangles(0))
+    print(
+        "GCF mesh",
+        mesh.get_path_name(),
+        b.min.to_tuple(),
+        b.max.to_tuple(),
+        mesh.get_num_triangles(0),
+    )

@@ -4,15 +4,15 @@ python make_scan_turf.py <scan folder> <folder of the scan meshes exported from 
 Writes near_turf.obj, near_rough.obj, blade.png (one scanned blade without its background) and
 scan.json with the mean linear colours that build_assets.py divides by. Needs Pillow.
 """
+
 import json
 import math
 import random
 import sys
 from pathlib import Path
 
-from PIL import Image
-
 from make_meshes import write
+from PIL import Image
 
 SCANS, MESHES, OUT = (Path(a) for a in sys.argv[1:4])
 
@@ -78,27 +78,60 @@ def mean(img, keep):
 
 
 B, M = "grass_bermuda_01_", "grass_medium_01_"
-patch("near_turf", [
-    ([B + f"medium_{k}" for k in "abcdef"], 2600, 1.6, 2.9),
-    ([B + f"small_{k}" for k in "abcdef"], 2600, 1.1, 2.4),
-    ([B + "flattened_a"], 500, 0.9, 1.6),
-    ([B + "dead_a", B + "dead_b"], 160, 0.6, 1.2)], 21)
-patch("near_rough", [
-    ([M + f"{k}_LOD0" for k in ("small_a", "small_b", "mid_a", "mid_b", "mid_c")], 190, 5.0, 8.0),
-    ([M + f"tiny_{k}_LOD0" for k in "abcdef"], 420, 3.5, 7.0)], 22)
+patch(
+    "near_turf",
+    [
+        ([B + f"medium_{k}" for k in "abcdef"], 2600, 1.6, 2.9),
+        ([B + f"small_{k}" for k in "abcdef"], 2600, 1.1, 2.4),
+        ([B + "flattened_a"], 500, 0.9, 1.6),
+        ([B + "dead_a", B + "dead_b"], 160, 0.6, 1.2),
+    ],
+    21,
+)
+patch(
+    "near_rough",
+    [
+        (
+            [
+                M + f"{k}_LOD0"
+                for k in ("small_a", "small_b", "mid_a", "mid_b", "mid_c")
+            ],
+            190,
+            5.0,
+            8.0,
+        ),
+        ([M + f"tiny_{k}_LOD0" for k in "abcdef"], 420, 3.5, 7.0),
+    ],
+    22,
+)
 
 # The blade strip, taken from the mesh's own UVs and cut inside its edges.
 pts, _, _ = clump(MESHES / (B + "single_a.obj"))
-diff = Image.open(SCANS / "grass_bermuda_01/textures/grass_bermuda_01_diff_4k.jpg").convert("RGB")
+diff = Image.open(
+    SCANS / "grass_bermuda_01/textures/grass_bermuda_01_diff_4k.jpg"
+).convert("RGB")
 w, h = diff.size
 us, vs = [p[3] for p in pts], [1 - p[4] for p in pts]
 x0, x1, y0, y1 = min(us) * w, max(us) * w, min(vs) * h, max(vs) * h
 inset, trim = (x1 - x0) * 0.33, (y1 - y0) * 0.05
-blade = diff.crop((round(x0 + inset), round(y0 + trim), round(x1 - inset), round(y1 - trim))).resize((32, 1024), Image.LANCZOS)
+blade = diff.crop(
+    (round(x0 + inset), round(y0 + trim), round(x1 - inset), round(y1 - trim))
+).resize((32, 1024), Image.LANCZOS)
 blade.save(OUT / "blade.png")
-meadow = Image.open(SCANS / "grass_medium_01/textures/grass_medium_01_diff_4k.jpg").convert("RGB").resize((1024, 1024))
+meadow = (
+    Image.open(SCANS / "grass_medium_01/textures/grass_medium_01_diff_4k.jpg")
+    .convert("RGB")
+    .resize((1024, 1024))
+)
 solid = lambda p: max(p) > 40
-scan = {"blade": mean(blade, lambda p: True), "bermuda": mean(diff.resize((1024, 1024)), solid), "meadow": mean(meadow, solid),
-        "sand": mean(Image.open(SCANS / "dense_sand/Diffuse.jpg").convert("RGB").resize((512, 512)), lambda p: True)}
+scan = {
+    "blade": mean(blade, lambda p: True),
+    "bermuda": mean(diff.resize((1024, 1024)), solid),
+    "meadow": mean(meadow, solid),
+    "sand": mean(
+        Image.open(SCANS / "dense_sand/Diffuse.jpg").convert("RGB").resize((512, 512)),
+        lambda p: True,
+    ),
+}
 json.dump(scan, open(OUT / "scan.json", "w"), indent=1)
 print(blade.size, scan)
