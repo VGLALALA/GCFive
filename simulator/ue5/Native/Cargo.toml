@@ -1,0 +1,13 @@
+[package]
+name = "golf-trajectory-ffi"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "C interface to the GCFive golf trajectory model"
+
+[lib]
+name = "golf_trajectory_ffi"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+golf-trajectory = { git = "https://github.com/VGLALALA/GCFive", rev = "498ab529ec935f9a5c5270c7226ac5009af1d43d" }

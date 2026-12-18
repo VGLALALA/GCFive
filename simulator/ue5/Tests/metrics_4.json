@@ -1,0 +1,39 @@
+{
+  "air_density_kg_m3": 1.1769,
+  "apex_m": 27.2,
+  "apex_time_s": 2.76,
+  "bounce_count": 5,
+  "carry_downrange_m": 126.49,
+  "carry_lateral_right_m": 0.0,
+  "carry_m": 126.49,
+  "curve_right_m": 0.0,
+  "flags": [
+    {
+      "extreme_value": 51277.44078852896,
+      "first_time_s": 2.245,
+      "kind": "reynolds_below_range",
+      "message": "Reynolds number fell to 51277 (< 60000): drag-crisis region, CD is clamped at its Re 69 000 value and is likely underestimated"
+    },
+    {
+      "extreme_value": 0.544895003821187,
+      "first_time_s": 0.791,
+      "kind": "spin_ratio_above_range",
+      "message": "spin ratio reached 0.545 (> 0.31): beyond measured lift and drag data for modern balls; extrapolated"
+    }
+  ],
+  "hang_time_s": 5.648,
+  "label": "fast green",
+  "landing_angle_deg": 47.52,
+  "landing_speed_ms": 23.59,
+  "landing_spin_rpm": 4385.0,
+  "rest_time_s": 11.853,
+  "roll_m": 8.15,
+  "station_pressure_hpa": 1013.25,
+  "still_rolling_at_limit": false,
+  "total_downrange_m": 134.64,
+  "total_lateral_right_m": 0.0,
+  "total_m": 134.64,
+  "total_max_m": 147.5,
+  "total_min_m": 128.14,
+  "units": "metric"
+}

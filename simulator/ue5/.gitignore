@@ -1,0 +1,13 @@
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.slnx
+# Built on each computer by BuildNative.ps1.
+ThirdParty/
+# Downloaded source art; only the finished assets in Content/Range are kept.
+Content/PolyHaven/
+Content/Collections/
+Content/Developers/

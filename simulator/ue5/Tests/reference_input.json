@@ -1,0 +1,6 @@
+{"shots": [
+ {"label":"driver","units":"metric","ball_speed":74.66,"vla":10.9,"hla":0,"total_spin":2686,"spin_axis":0,"temperature":25,"humidity_pct":50,"altitude":0,"wind_speed":0,"wind_from_deg":0,"surface":"fairway","firmness":0.5,"moisture":0},
+ {"label":"7-iron, crosswind, green","units":"metric","ball_speed":53.6,"vla":16.3,"hla":-2,"total_spin":7097,"spin_axis":8,"temperature":12,"humidity_pct":80,"altitude":300,"wind_speed":6,"wind_from_deg":60,"surface":"green","firmness":0.7,"moisture":0.2},
+ {"label":"wedge, high altitude, rough","units":"metric","ball_speed":45.6,"vla":24.2,"hla":3,"total_spin":9304,"spin_axis":-5,"temperature":30,"humidity_pct":20,"altitude":1600,"wind_speed":4,"wind_from_deg":180,"surface":"rough","firmness":0.4,"moisture":0.5},
+ {"label":"fast green","units":"metric","ball_speed":45.6,"vla":24.2,"hla":0,"total_spin":5000,"spin_axis":0,"temperature":25,"humidity_pct":50,"altitude":0,"wind_speed":0,"wind_from_deg":0,"surface":"green","firmness":0.5,"moisture":0,"stimp_ft":12.5}
+]}
