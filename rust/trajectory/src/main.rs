@@ -329,10 +329,11 @@ fn classify(h: &str) -> Option<Col> {
         Col::Axis
     } else if s.contains("spin") {
         Col::Spin
+    } else if s.contains("hla") || s.contains("horizontal") || s.contains("direction") {
+        // Before VLA: "Horizontal Launch Angle" also contains "launchangle".
+        Col::Hla
     } else if s.contains("vla") || s.contains("launchangle") || s.contains("vertical") {
         Col::Vla
-    } else if s.contains("hla") || s.contains("horizontal") || s.contains("direction") {
-        Col::Hla
     } else if s.contains("ball") || s.contains("speed") {
         Col::Ball
     } else if s.contains("press") {
@@ -884,4 +885,19 @@ fn cmd_calibrate_roll() -> Result<(), String> {
         roll_for(pf)?
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn launch_angle_headers() {
+        assert_eq!(classify("VLA"), Some(Col::Vla));
+        assert_eq!(classify("Launch Angle"), Some(Col::Vla));
+        assert_eq!(classify("Vertical Launch Angle"), Some(Col::Vla));
+        assert_eq!(classify("HLA"), Some(Col::Hla));
+        assert_eq!(classify("Launch Direction"), Some(Col::Hla));
+        assert_eq!(classify("Horizontal Launch Angle"), Some(Col::Hla));
+    }
 }
